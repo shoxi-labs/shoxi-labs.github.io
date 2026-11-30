@@ -491,13 +491,26 @@ ul.tips b { color: var(--paper); }
   .nl-aside .newsletter-form input[type="email"],
   .nl-aside .newsletter-form button { padding: 0.45rem 0.75rem; font-size: 0.95rem; }
   .nl-aside .nl-note { font-size: 0.8rem; line-height: 1.4; }
-  .support-link { margin: 0.9rem 0 0; }
-  .support-link a {
-    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-    padding: 0.65rem 0.9rem; border: 1px solid var(--line); border-radius: 0.9rem;
-    color: var(--paper); font-weight: 700; font-size: 0.98rem; text-decoration: none; background: transparent;
+  /* još sažetije (vlasnikova želja, 30. 11. 2026.): polje i tipka u jednom retku, napomena o privatnosti u tekstu */
+  .nl-aside { padding: 0.8rem 0.85rem 0.85rem; }
+  .nl-aside p { font-size: 0.88rem; line-height: 1.4; color: var(--muted); }
+  .nl-aside .newsletter-form { flex-direction: row; flex-wrap: nowrap; margin: 0.55rem 0 0; }
+  .nl-aside .newsletter-form input[type="email"] { flex: 1 1 auto; width: auto; min-width: 0; padding: 0.4rem 0.6rem; font-size: 0.9rem; }
+  .nl-aside .newsletter-form button { flex: none; padding: 0.4rem 0.7rem; font-size: 0.9rem; }
+  /* Sviđa vam se TipkoFlip? - Ko-fi, obična poveznica bez skripti */
+  .support-aside {
+    display: block;
+    background: var(--slate); border: 1px solid var(--line); border-radius: 0.9rem;
+    padding: 0.8rem 0.85rem 0.85rem; margin-top: 0.9rem;
   }
-  .support-link a:hover { border-color: var(--signal); color: var(--signal); }
+  .support-aside h2 { color: var(--paper); font-size: 1.05rem; margin: 0 0 0.2rem; }
+  .support-aside p { margin: 0 0 0.6rem; font-size: 0.88rem; line-height: 1.4; color: var(--muted); }
+  .support-btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.45rem 0.8rem; border: 1px solid var(--signal); border-radius: 999px;
+    color: var(--paper); font-weight: 700; font-size: 0.92rem; text-decoration: none;
+  }
+  .support-btn:hover, .support-btn:focus-visible { background: var(--signal); color: var(--graphite); }
 }
 
 /* Pratite TipkoFlip / Follow TipkoFlip: obične poveznice, bez ugrađenih dodataka i kolačića */
