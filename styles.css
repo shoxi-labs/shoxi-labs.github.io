@@ -558,3 +558,18 @@ ul.tips b { color: var(--paper); }
 .news li:last-child { padding-bottom: 0; }
 .news li a { font-weight: 700; overflow-wrap: anywhere; }
 .news span { display: block; color: var(--muted); font-size: 0.95rem; }
+
+/* Naslovnica na širokim ekranima: TipkoFlip uz telefon, a ispod Sluh novosti i Igra znakova jedno pokraj drugog */
+@media (min-width: 1100px) {
+  .home .wrap { max-width: calc(68.75rem + 2 * var(--gutter)); }
+  .home main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+  .home main > * { grid-column: 1 / -1; min-width: 0; }
+  .home .hero h1 { max-width: 22ch; }
+  .home section:has(> .news) { grid-column: 1; }
+  .home section:has(> .fun-card) { grid-column: 2; }
+  .home section:has(> .phone) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; grid-template-rows: repeat(5, auto) 1fr; }
+  .home section:has(> .phone) > * { grid-column: 1; }
+  .home section:has(> .phone) > .phone { grid-column: 2; grid-row: 1 / -1; margin-top: 0; align-items: center; }
+  .home .phone figcaption { text-align: center; }
+  .home .phone .pause { align-self: center; }
+}
