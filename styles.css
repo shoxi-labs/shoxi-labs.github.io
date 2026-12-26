@@ -544,3 +544,17 @@ ul.tips b { color: var(--paper); }
 .fun-body h3 a:focus-visible { outline: none; }
 .fun-body h3 a:focus-visible::after { outline: 3px solid var(--signal); outline-offset: -3px; }
 .fun-body .fun-more { color: var(--signal); font-weight: 700; margin-top: 0.75rem; }
+
+/* Naslovnica: najnovije s portala Sluh novosti (news.js) */
+.news { background: var(--slate); border: 1px solid var(--line); border-radius: 0.9rem; margin: 1.25rem 0; overflow: hidden; }
+.news:has(.news-img:hover) { border-color: var(--signal); }
+.news-img { display: block; }
+.news-img img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; }
+.news-body { padding: 1rem 1.25rem; }
+.news h4 { color: var(--paper); font-size: 1.05rem; margin: 0 0 0.25rem; }
+.news ul { list-style: none; margin: 0; padding: 0; }
+.news li { padding: 0.65rem 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.news li:first-child { border-top: 0; }
+.news li:last-child { padding-bottom: 0; }
+.news li a { font-weight: 700; overflow-wrap: anywhere; }
+.news span { display: block; color: var(--muted); font-size: 0.95rem; }
