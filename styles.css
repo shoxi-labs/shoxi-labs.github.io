@@ -533,3 +533,14 @@ ul.tips b { color: var(--paper); }
 }
 
 .handle { color: var(--signal); }
+
+/* Naslovnica: kartica Igra znakova (cijela kartica je poveznica preko h3 a::after) */
+.fun-card { position: relative; background: var(--slate); border: 1px solid var(--line); border-radius: 0.9rem; overflow: hidden; }
+.fun-card:hover { border-color: var(--signal); }
+.fun-card img { display: block; width: 100%; height: auto; }
+.fun-body { padding: 1rem 1.25rem 1.25rem; }
+.fun-body p { margin: 0.4rem 0 0; }
+.fun-body h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 0.9rem; }
+.fun-body h3 a:focus-visible { outline: none; }
+.fun-body h3 a:focus-visible::after { outline: 3px solid var(--signal); outline-offset: -3px; }
+.fun-body .fun-more { color: var(--signal); font-weight: 700; margin-top: 0.75rem; }
