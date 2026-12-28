@@ -36,69 +36,56 @@
     <main>
       <div class="hero">
         <h1>Aplikacije i vijesti koje olakšavaju svakodnevicu.</h1>
-        <p class="lede">Shoxi Labs izrađuje aplikacije i stranice za stvarne, svakodnevne potrebe. <a href="#aplikacije">TipkoFlip</a> olakšava razgovor licem u lice kad ne čujete ili ne možete govoriti, a portal <a href="#sluh-novosti">Sluh novosti</a> skuplja vijesti za gluhe, nagluhe, gluhoslijepe i njihove obitelji.</p>
+        <p class="lede">Shoxi Labs izrađuje aplikacije, programe i stranice za stvarne, svakodnevne potrebe.</p>
       </div>
 
-      <section aria-labelledby="aplikacije">
-        <h2 id="aplikacije">Aplikacije</h2>
-        <div class="app-head">
-          <h3><a href="/tipkoflip/">TipkoFlip</a></h3>
-          <a class="status" href="https://play.google.com/store/apps/details?id=com.typetalk.app">Preuzmite na Google Playu</a>
-        </div>
-        <p>Napišite poruku i pokažite je sugovorniku velikim slovima, licem u lice. Kad ne čujete ili ne možete govoriti, i za svakoga kome je lakše pisati nego govoriti ili slušati.</p>
-        <figure class="phone" id="phone" data-messages="Dobar dan! Ne čujem, možete li mi napisati?|Kava s mlijekom, molim.|Hvala, ugodan dan!">
-          <div class="device">
-            <div class="display" aria-hidden="true"><p>Dobar dan! Ne čujem, možete li mi napisati?</p><span class="flip-btn"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M4.5 6.5a4 4 0 0 1 7 0M11.5 9.5a4 4 0 0 1-7 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
-            <p class="field">Dobar dan! Ne čujem, možete li mi napisati?</p>
-          </div>
-          <figcaption>U TipkoFlipu se ista poruka može okrenuti prema osobi preko puta stola.</figcaption>
-          <button class="pause" id="phonePause" type="button" aria-pressed="false" data-pause="Zaustavi animaciju" data-play="Pokreni animaciju" hidden>Zaustavi animaciju</button>
-        </figure>
-        <ul class="facts">
-          <li>Bez oglasa</li>
-          <li>Radi bez interneta</li>
-          <li>Za Android</li>
+      <section class="cat" aria-labelledby="aplikacije">
+        <h2 id="aplikacije">Aplikacije za mobitel</h2>
+        <ul class="cards">
+          <li><a class="card" href="/tipkoflip/">
+            <img src="/ikone/tipkoflip.png" alt="" width="56" height="56">
+            <span class="card-text"><strong>TipkoFlip</strong> <span>Napišete poruku i pokažete je velikim slovima.</span></span>
+            <span class="card-tag">Android</span>
+          </a></li>
         </ul>
-        <ul class="features">
-          <li>Veliki tekst okrenut prema osobi preko puta stola</li>
-          <li>Natpis preko cijelog ekrana</li>
-          <li>Brze fraze, po želji u kategorijama</li>
-        </ul>
-        <p class="more"><a href="/tipkoflip/">Sve o TipkoFlipu: funkcije, što dolazi i privatnost →</a></p>
       </section>
 
-      <section aria-labelledby="sluh-novosti">
-        <h2 id="sluh-novosti">Portal s vijestima</h2>
-        <div class="app-head">
-          <h3><a href="/sluh-novosti/">Sluh novosti</a></h3>
-          <span class="status">Osvježava se svaki sat</span>
-        </div>
-        <p>Vijesti za gluhe, nagluhe, gluhoslijepe i njihove obitelji, na jednom mjestu: iz udruga, ustanova i medija. Portal prikazuje naslov i kratak sažetak, a cijeli tekst je na stranici izvora.</p>
-        <div class="news">
-          <a class="news-img" href="/sluh-novosti/" tabindex="-1" aria-hidden="true"><img src="/sluh-novosti/icons/og-image.png" alt="" width="1200" height="630" loading="lazy"></a>
-          <div class="news-body" id="news" hidden>
-            <h4>Najnovije iz Hrvatske</h4>
-            <ul></ul>
-          </div>
-        </div>
-        <ul class="features">
-          <li>Ima i videa, mnogi su na znakovnom jeziku</li>
-          <li>Obavijesti o novim vijestima, bez e-maila</li>
-          <li><a href="/sluh-novosti/karta.html">Karta udruga</a> gluhih i nagluhih u Hrvatskoj</li>
+      <section class="cat" aria-labelledby="programi">
+        <h2 id="programi">Programi za računalo</h2>
+        <ul class="cards">
+          <li><a class="card" href="/zvukolov/">
+            <img src="/zvukolov/logo.png" alt="" width="56" height="56">
+            <span class="card-text"><strong>Zvukolov</strong> <span>Izvuče zvuk iz videa i učita ga u Soniox, gdje čitate tekst.</span></span>
+            <span class="card-tag">Windows</span>
+          </a></li>
         </ul>
-        <p class="more"><a href="/sluh-novosti/">Sve vijesti na portalu Sluh novosti →</a></p>
       </section>
 
-      <section aria-labelledby="za-zabavu">
+      <section class="cat" aria-labelledby="sluh-novosti">
+        <h2 id="sluh-novosti">Vijesti i informacije</h2>
+        <ul class="cards">
+          <li><a class="card" href="/sluh-novosti/">
+            <img src="/sluh-novosti/icons/icon-192.png" alt="" width="56" height="56">
+            <span class="card-text"><strong>Sluh novosti</strong> <span>Vijesti za gluhe, nagluhe, gluhoslijepe i njihove obitelji. Nove svaki sat.</span></span>
+            <span class="card-tag">Web</span>
+          </a></li>
+          <li><a class="card" href="/sluh-novosti/karta.html">
+            <img src="/ikone/karta.svg" alt="" width="56" height="56">
+            <span class="card-text"><strong>Karta udruga</strong> <span>Udruge gluhih i nagluhih u Hrvatskoj, s adresama.</span></span>
+            <span class="card-tag">Web</span>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="cat" aria-labelledby="za-zabavu">
         <h2 id="za-zabavu">Za zabavu</h2>
-        <article class="fun-card">
-          <img src="/igra-znakova.jpg" alt="Zlatno prijestolje od ruku usred utvrde na drvenoj karti Hrvatske" width="1280" height="640" loading="lazy">
-          <div class="fun-body">
-            <h3><a href="/igra-znakova/">Igra znakova</a></h3>
-            <p>Animirani 3D uvod u stilu fantastičnih serija: 22 grada izranjaju iz karte Hrvatske, po jedan za svaku udrugu članicu Hrvatskog saveza gluhih i nagluhih, a na kraju čeka prijestolje od ruku. Traje oko 2 minute. Nije službeni sadržaj saveza.</p>
-            <p class="fun-more" aria-hidden="true">Pogledajte uvod →</p>
-          </div>
-        </article>
+        <ul class="cards">
+          <li><a class="card" href="/igra-znakova/">
+            <img src="/ikone/igra-znakova.jpg" alt="" width="56" height="56">
+            <span class="card-text"><strong>Igra znakova</strong> <span>Animirani 3D uvod s gradovima Hrvatske, oko 2 minute.</span></span>
+            <span class="card-tag">Web</span>
+          </a></li>
+        </ul>
       </section>
 
       <section aria-labelledby="kontakt">
@@ -111,8 +98,6 @@
   <footer class="site-footer">
     <div class="wrap">© 2026 Shoxi Labs · Posjete se broje bez kolačića (Cloudflare Web Analytics) · <a href="https://ko-fi.com/shoxilabs" target="_blank" rel="noopener">☕ Častite me kavom<span class="sr-only"> (otvara se u novoj kartici)</span></a></div>
   </footer>
-  <script src="/phone.js" defer></script>
-  <script src="/news.js" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
