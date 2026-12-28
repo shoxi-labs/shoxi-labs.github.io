@@ -475,6 +475,8 @@ ul.tips b { color: var(--paper); }
 .cat { padding: 0 0 1.6rem; border-top: 0; }
 .cat h2 { font-size: 1.2rem; margin: 0 0 0.6rem; }
 .cat + section:not(.cat) { margin-top: 0.9rem; }
+.subcat h3 { margin: 0 0 0.15rem; font-size: 1.1rem; }
+.subcat p { margin: 0 0 0.7rem; font-size: 1rem; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
 .card {
   display: grid;
@@ -499,6 +501,7 @@ ul.tips b { color: var(--paper); }
   .home .wrap { max-width: calc(68.75rem + 2 * var(--gutter)); }
   .cat { display: grid; grid-template-columns: 15rem 1fr; column-gap: 2rem; align-items: start; padding-bottom: 1.25rem; }
   .cat h2 { margin: 0; padding-top: 1.1rem; font-size: 1.25rem; }
+  .subcat h3 { padding-top: 1.2rem; }
   .card { grid-template-columns: 56px 1fr auto; }
   .card-tag { grid-column: 3; font-size: 1rem; }
 }

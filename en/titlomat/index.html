@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titlomat – from text to subtitles · Shoxi Labs</title>
+  <meta name="description" content="A free Windows program: drop a .txt downloaded from Soniox, and Titlomat turns it into .srt subtitles for your video.">
+  <link rel="canonical" href="https://shoxi-labs.github.io/en/titlomat/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shoxi Labs">
+  <meta property="og:title" content="Titlomat – from text to subtitles">
+  <meta property="og:description" content="A free Windows program: drop a .txt downloaded from Soniox, and Titlomat turns it into .srt subtitles for your video.">
+  <meta property="og:url" content="https://shoxi-labs.github.io/en/titlomat/">
+  <meta property="og:image" content="https://shoxi-labs.github.io/titlomat/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/titlomat/logo.png" type="image/png">
+  <link rel="alternate" hreflang="hr" href="https://shoxi-labs.github.io/titlomat/">
+  <link rel="alternate" hreflang="en" href="https://shoxi-labs.github.io/en/titlomat/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .zv-logo { display: block; width: 96px; height: 96px; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 21px; }
+    .zv-get { display: inline-block; margin: 1.75rem 0 0.5rem; padding: 0.75rem 1.5rem; border-radius: 0.6rem; background: var(--signal); color: var(--graphite); font-weight: 700; text-decoration: none; }
+    .zv-get:hover { background: var(--paper); color: var(--graphite); }
+    .zv-note { color: var(--muted); font-size: 1rem; margin: 0; }
+    .zv-shot { margin: 1.5rem 0 0; }
+    .zv-shot img { display: block; width: 100%; max-width: 606px; height: auto; }
+    .zv-warn { display: block; width: 100%; max-width: 606px; height: auto; font-family: inherit; }
+    .zv-shot figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
+    /* Ista širina kao početna stranica; tekst i slika stoje jedno pokraj drugoga */
+    @media (min-width: 1000px) {
+      .wrap { max-width: calc(68.75rem + 2 * var(--gutter)); }
+      .hero, .zv-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 4rem; align-items: center; }
+      .hero { grid-template-columns: minmax(0, 1fr) 26rem; }
+      .hero figure.scene, .zv-two .zv-shot { margin: 0; }
+      .zv-two { align-items: start; }
+      .faq, ul.tips { max-width: none; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; align-items: start; }
+      ul.tips { display: grid; column-gap: 4rem; }
+    }
+    /* Animacija: bez skripte ili uz smanjeno kretanje ostaje završna slika */
+    #zv text { font-family: inherit; }
+    #zv .vid, #zv .mp3, #zv .bars { opacity: 0; }
+    #zv.playing .fox, #zv.playing .drop, #zv.playing .way, #zv.playing .ln { transition: opacity .4s, stroke .3s; }
+    #zv.playing .ln { opacity: 0; }
+    #zv.playing .way { opacity: .25; }
+    #zv.s1 .vid { opacity: 1; animation: zvDrag 2s cubic-bezier(.4, 0, .2, 1) both; }
+    #zv.s1 .fox { opacity: .25; }
+    #zv.s1 .drop { stroke: #3FB950; }
+    #zv.s2 .bars { opacity: 1; }
+    #zv.s2 .b { transform-box: fill-box; transform-origin: left; animation: zvWave .7s ease-in-out calc(var(--i) * -.13s) infinite alternate; }
+    #zv.s3 .mp3 { animation: zvSend 1.8s cubic-bezier(.5, 0, .3, 1) both; }
+    #zv.s3 .way { opacity: 1; }
+    #zv.s4 .ln { opacity: 1; transition: opacity .5s calc(var(--i) * .45s); }
+    #zv.paused * { animation-play-state: paused !important; }
+    @keyframes zvDrag { 0% { transform: translate(-150px, 60px); opacity: 0; } 15% { opacity: 1; } 75% { transform: none; opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+    @keyframes zvWave { from { transform: scaleX(.35); } to { transform: scaleX(1); } }
+    @keyframes zvSend { 0% { transform: none; opacity: 0; } 20% { opacity: 1; } 80% { transform: translateY(150px); opacity: 1; } 100% { transform: translateY(165px); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/en/"><img class="brand-mark" src="/fox.png" alt="" width="34" height="34"> Shoxi Labs</a>
+      <nav class="lang" aria-label="Language">
+        <a href="/titlomat/" lang="hr">HR</a> / <a href="/en/titlomat/" aria-current="true">EN</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+        <img class="zv-logo" src="/titlomat/logo.png" alt="" width="96" height="96">
+        <p class="eyebrow">Shoxi Labs · Windows</p>
+        <h1>Titlomat</h1>
+        <p class="lede">Drop a .txt you downloaded from Soniox, and Titlomat turns it into subtitles for your video, in the original language or translated.</p>
+        <ul class="facts">
+          <li>Free</li>
+          <li>No ads</li>
+          <li>No account</li>
+          <li>Your text stays on your computer</li>
+          <li>For Windows 10 and 11</li>
+        </ul>
+        <a class="zv-get" href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Download Titlomat</a>
+        <p class="zv-note">Installer, less than 1 MB. You also need <a href="https://soniox.com/soniox-app">Soniox desktop</a>, an app that turns speech into text and translates it, with your own account.<br>Prefer not to install? <a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat.zip">Download the ZIP</a> and extract all of it.</p>
+        </div>
+        <figure class="scene" id="zv">
+          <svg viewBox="0 0 360 400" role="img" aria-labelledby="zvDesc">
+            <desc id="zvDesc">A .txt file is dropped on the Titlomat window, it becomes .srt subtitles, and they appear on the video.</desc>
+            <rect x="84" y="22" width="192" height="150" rx="14" fill="#161B22" stroke="#484F58" stroke-width="2"/>
+            <text x="100" y="42" fill="#C9D1D9" font-size="12" font-weight="700">Titlomat</text>
+            <circle cx="260" cy="38" r="4" fill="#484F58"/>
+            <rect class="drop" x="98" y="54" width="164" height="104" rx="10" fill="#0D1117" stroke="#5A5F6B" stroke-width="2"/>
+            <svg class="fox" x="153" y="60" width="54" height="54" viewBox="0 0 512 512"><path d="M224 118L128 72L164 152L134 218L256 318L378 218L348 152L384 72L288 118" fill="none" stroke="#3FB950" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><circle cx="214" cy="190" r="15" fill="#fff"/><circle cx="298" cy="190" r="15" fill="#fff"/><path d="M116 384H396M116 440H276" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/></svg>
+            <g class="bars"><rect class="b" style="--i:0" x="130" y="124" width="12" height="7" rx="3.5" fill="#F0F6FC"/><rect class="b" style="--i:1" x="148" y="124" width="82" height="7" rx="3.5" fill="#F0F6FC"/><rect class="b" style="--i:2" x="130" y="138" width="12" height="7" rx="3.5" fill="#F0F6FC"/><rect class="b" style="--i:3" x="148" y="138" width="56" height="7" rx="3.5" fill="#F0F6FC"/></g>
+            <path class="way" d="M180 182V214M172 206L180 215L188 206" fill="none" stroke="#3FB950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <clipPath id="tv"><rect x="40" y="226" width="280" height="152" rx="14"/></clipPath>
+            <g clip-path="url(#tv)"><rect x="40" y="226" width="280" height="152" fill="#1B4965"/><circle cx="268" cy="258" r="15" fill="#F2CC60"/><path d="M40 330L110 268L160 312L214 262L320 340V378H40Z" fill="#2D6A4F"/><rect x="40" y="326" width="280" height="52" fill="#0D1117" opacity=".72"/></g>
+            <rect x="40" y="226" width="280" height="152" rx="14" fill="none" stroke="#484F58" stroke-width="2"/>
+            <text class="ln" style="--i:0" x="180" y="345" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">– Where are we going?</text><text class="ln" style="--i:1" x="180" y="365" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle">– On a trip to the mountains!</text>
+            <g class="mp3"><rect x="150" y="122" width="60" height="28" rx="8" fill="#3FB950"/><text x="180" y="141" fill="#0D1117" font-size="13" font-weight="800" text-anchor="middle">.srt</text></g>
+            <g class="vid"><path d="M150 70H196L212 86V134Q212 140 206 140H150Q144 140 144 134V76Q144 70 150 70Z" fill="#F0F6FC" stroke="#1B6FA8" stroke-width="2"/><text x="178" y="98" fill="#0D1117" font-size="14" font-weight="800" text-anchor="middle">.txt</text><path d="M154 112H164M170 112H202M154 124H164M170 124H194" stroke="#1B6FA8" stroke-width="4" stroke-linecap="round"/><path d="M204 128l0 20 5-5 4 9 4-2-4-9 7 0z" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.2"/></g>
+          </svg>
+          <div class="scene-foot">
+            <ol class="steps" id="zvSteps"><li><span>You drop a .txt on Titlomat.</span></li><li><span>Titlomat builds the subtitles.</span></li><li><span>The .srt is saved next to the .txt.</span></li><li><span>You watch the video with subtitles.</span></li></ol>
+            <button class="pause" id="zvPause" type="button" aria-pressed="false" data-pause="Pause animation" data-play="Play animation" hidden>Pause animation</button>
+          </div>
+        </figure>
+      </div>
+
+      <section class="zv-two" aria-labelledby="kako">
+        <div>
+          <h2 id="kako">How to use it</h2>
+          <ol class="how">
+            <li>Run the downloaded <strong>Titlomat-Setup.exe</strong> and click “Install”. If Windows shows a warning, <a href="#upozorenje">here is what to do</a>.</li>
+            <li>In Soniox, choose <strong>Translator</strong>, open the translation of your video, choose <strong>Full</strong> and click <strong>Download</strong>. Turn on <strong>Timestamps</strong> (required) and <strong>Speaker names</strong> (recommended, for the dashes in dialogue). Choose <strong>Plain text (.txt)</strong>.</li>
+            <li>Start Titlomat (the fox icon) and drop the .txt on the window. The subtitles are saved next to it.</li>
+            <li>Put the .srt in the same folder as the video, with the same name, such as film.mp4 and film.srt.</li>
+            <li>Open the video in a player that shows subtitles, such as the free <a href="https://www.videolan.org/vlc/">VLC</a>.</li>
+          </ol>
+        </div>
+        <figure class="zv-shot">
+          <img src="/titlomat/prozor.png" alt="The Titlomat window with the fox logo and an area where you drop a .txt file." width="604" height="551" loading="lazy">
+          <figcaption>Titlomat 1.0 on Windows, shown in Croatian. Switch to English at the top right.</figcaption>
+        </figure>
+      </section>
+
+      <section class="zv-two" aria-labelledby="upozorenje">
+        <div>
+          <h2 id="upozorenje">If Windows shows a warning</h2>
+          <p>Titlomat has no paid digital signature, so Windows does not recognise the publisher and may show a blue window. Download Titlomat only from this page.</p>
+          <ol class="how">
+            <li>Click <strong>More info</strong>.</li>
+            <li>Click the <strong>Run anyway</strong> button that then appears.</li>
+          </ol>
+        </div>
+        <figure class="zv-shot">
+          <svg class="zv-warn" viewBox="0 0 600 190" role="img" aria-label="Simplified drawing: first click More info, then Run anyway."><g transform="translate(0 0)"><rect width="270" height="190" rx="6" fill="#0B5CAD"/><rect x="20" y="24" width="170" height="10" rx="5" fill="#FFFFFF"/><rect x="20" y="52" width="226" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="66" width="190" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><text x="22" y="101" font-size="14" fill="#FFFFFF" text-decoration="underline">More info</text><rect x="13" y="82" width="82" height="30" rx="8" fill="none" stroke="#7BD85A" stroke-width="3"/><circle cx="116" cy="97" r="12" fill="#7BD85A"/><text x="116" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#0D1117">1</text></g><path d="M284 95H314M306 87L315 95L306 103" fill="none" stroke="#C9D1D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(330 0)"><rect width="270" height="190" rx="6" fill="#0B5CAD"/><rect x="20" y="24" width="170" height="10" rx="5" fill="#FFFFFF"/><rect x="20" y="52" width="226" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="66" width="190" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="92" width="150" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="146" y="140" width="106" height="30" fill="#2F7DCB" stroke="#FFFFFF"/><text x="199" y="160" text-anchor="middle" font-size="14" fill="#FFFFFF">Run anyway</text><rect x="139" y="133" width="120" height="44" rx="8" fill="none" stroke="#7BD85A" stroke-width="3"/><circle cx="118" cy="155" r="12" fill="#7BD85A"/><text x="118" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#0D1117">2</text></g></svg>
+          <figcaption>A drawing. The window on your computer may look slightly different.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="privatnost">
+        <h2 id="privatnost">Privacy</h2>
+        <ul class="tips">
+          <li>Your text and subtitles stay on your computer. Titlomat does not send them anywhere.</li>
+          <li>Titlomat does not collect data about you or your files.</li>
+          <li>When Titlomat starts, it checks for a new version by itself and tells you if there is one. It only reads the latest version number from this site and sends no data about you or your text. GitHub, which hosts the site, sees your IP address, as with any visit.</li>
+          <li>GitHub counts how many times the program was downloaded, without telling us who downloaded it.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="pitanja">
+        <h2 id="pitanja">Questions</h2>
+        <div class="faq">
+          <details><summary>Is Titlomat free?</summary><div class="faq-a"><p>Yes. You may use it and share it unchanged for free. Selling it is not allowed. Soniox is a separate program with its own account, prices and terms.</p></div></details>
+          <details><summary>Does Titlomat translate?</summary><div class="faq-a"><p>No. Soniox translates, and Titlomat turns the finished text into subtitles. You choose the target language in Soniox.</p></div></details>
+          <details><summary>What if the .txt has two languages?</summary><div class="faq-a"><p>Titlomat asks whether you want subtitles in the translation or the original language, and shows a sample of both.</p></div></details>
+          <details><summary>Why are some subtitles a little early or late?</summary><div class="faq-a"><p>Soniox writes only the start of each paragraph in the .txt, in whole seconds. In a long speech by one person, Titlomat estimates the times from the length of the text. In VLC you can shift the subtitles with the G and H keys.</p></div></details>
+          <details><summary>Why do some subtitles have dashes?</summary><div class="faq-a"><p>When two people quickly exchange short sentences, Titlomat puts them in one subtitle, each on its own line with a dash. That leaves time to read them.</p></div></details>
+          <details><summary>Does it work with other languages?</summary><div class="faq-a"><p>Yes, with the languages Soniox can write. We have tested it mostly with Croatian and English.</p></div></details>
+          <details><summary>Can I drop a video?</summary><div class="faq-a"><p>No, only a .txt from Soniox. If you first need the text of a video, <a href="/en/zvukolov/">Zvukolov</a> can help. Use only content you have the right or permission to use.</p></div></details>
+          <details><summary>How do I remove Titlomat?</summary><div class="faq-a"><p>In Windows settings, open the list of apps and uninstall Titlomat. The subtitles you made stay.</p></div></details>
+          <details><summary>How do I report a problem?</summary><div class="faq-a"><p>Write to shoxilabs.dev@gmail.com what happened and which message the window shows. Send the text of a video only if there is nothing personal in it.</p></div></details>
+        </div>
+      </section>
+
+      <section aria-labelledby="licence">
+        <h2 id="licence">Notes</h2>
+        <p>Titlomat is not an official Soniox product and is not affiliated with Soniox. The Soniox name belongs to its owner. You use the program at your own risk.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Shoxi Labs · <a href="mailto:shoxilabs.dev@gmail.com?subject=Titlomat">shoxilabs.dev@gmail.com</a> · Visits are counted without cookies (Cloudflare Web Analytics)</div>
+  </footer>
+  <script>
+  (() => {
+    const fig = document.getElementById("zv"), btn = document.getElementById("zvPause");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const steps = [...document.getElementById("zvSteps").children], times = [2100, 2600, 1900, 5200];
+    let paused = false, now = 0, spent = 0;
+    const show = () => {
+      for (let i = 1; i <= 4; i++) fig.classList.toggle("s" + i, i === now + 1);
+      steps.forEach((li, i) => li.classList.toggle("active", i === now));
+    };
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      paused = !paused;
+      fig.classList.toggle("paused", paused);
+      btn.textContent = paused ? btn.dataset.play : btn.dataset.pause;
+      btn.setAttribute("aria-pressed", String(paused));
+    });
+    fig.classList.add("playing");
+    show();
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      spent += 50;
+      if (spent >= times[now]) { spent = 0; now = (now + 1) % 4; show(); }
+    }, 50);
+  })();
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

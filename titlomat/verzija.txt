@@ -1,0 +1,4 @@
+verzija=1.0
+link=https://shoxi-labs.github.io/titlomat/
+poruka=
+poruka_en=
