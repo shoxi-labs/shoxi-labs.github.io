@@ -36,65 +36,56 @@
     <main>
       <div class="hero">
         <h1>Apps and news that make everyday life easier.</h1>
-        <p class="lede">Shoxi Labs builds apps and websites for real, everyday needs. <a href="#apps">TipkoFlip</a> makes face-to-face conversation easier when you can't hear or can't speak, and <a href="#sluh-novosti" lang="hr">Sluh novosti</a> gathers news for deaf, hard of hearing and deafblind people and their families.</p>
+        <p class="lede">Shoxi Labs builds apps, programs and websites for real, everyday needs.</p>
       </div>
 
-      <section aria-labelledby="apps">
-        <h2 id="apps">Apps</h2>
-        <div class="app-head">
-          <h3><a href="/en/tipkoflip/">TipkoFlip</a></h3>
-          <a class="status" href="https://play.google.com/store/apps/details?id=com.typetalk.app">Get it on Google Play</a>
-        </div>
-        <p>Type a message and show it to the other person in large letters, face to face. When you can't hear or can't speak, and for anyone who finds it easier to write than to speak or listen.</p>
-        <figure class="phone" id="phone" data-messages="Hello! I can't hear, could you write it down?|A white coffee, please.|Thank you, have a nice day!">
-          <div class="device">
-            <div class="display" aria-hidden="true"><p>Hello! I can't hear, could you write it down?</p><span class="flip-btn"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M4.5 6.5a4 4 0 0 1 7 0M11.5 9.5a4 4 0 0 1-7 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
-            <p class="field">Hello! I can't hear, could you write it down?</p>
-          </div>
-          <figcaption>In TipkoFlip, the same message can be flipped to face the person across the table.</figcaption>
-          <button class="pause" id="phonePause" type="button" aria-pressed="false" data-pause="Pause animation" data-play="Play animation" hidden>Pause animation</button>
-        </figure>
-        <ul class="facts">
-          <li>No ads</li>
-          <li>Works offline</li>
-          <li>For Android</li>
+      <section class="cat" aria-labelledby="apps">
+        <h2 id="apps">Mobile apps</h2>
+        <ul class="cards">
+          <li><a class="card" href="/en/tipkoflip/">
+            <img src="/ikone/tipkoflip.png" alt="" width="56" height="56">
+            <span class="card-text"><strong>TipkoFlip</strong> <span>Type a message and show it in large letters.</span></span>
+            <span class="card-tag">Android</span>
+          </a></li>
         </ul>
-        <ul class="features">
-          <li>Large text facing the person across the table</li>
-          <li>A full-screen sign</li>
-          <li>Quick phrases, optionally in categories</li>
-        </ul>
-        <p class="more"><a href="/en/tipkoflip/">All about TipkoFlip: features, what's next and privacy →</a></p>
       </section>
 
-      <section aria-labelledby="sluh-novosti">
-        <h2 id="sluh-novosti">News portal</h2>
-        <div class="app-head">
-          <h3><a href="/sluh-novosti/" hreflang="hr" lang="hr">Sluh novosti</a></h3>
-          <span class="status">Updated every hour</span>
-        </div>
-        <p>“Hearing news”: news for deaf, hard of hearing and deafblind people and their families, gathered in one place from associations, institutions and the media. The portal is in Croatian and shows a headline and a short summary; the full story stays on the source's website.</p>
-        <div class="news">
-          <a class="news-img" href="/sluh-novosti/" tabindex="-1" aria-hidden="true"><img src="/sluh-novosti/icons/og-image.png" alt="" width="1200" height="630" loading="lazy"></a>
-        </div>
-        <ul class="features">
-          <li>News from Croatia, the region, Europe and the world</li>
-          <li>Videos too, many of them in sign language</li>
-          <li><a href="/sluh-novosti/karta.html" hreflang="hr">A map of associations</a> of deaf and hard of hearing people in Croatia</li>
+      <section class="cat" aria-labelledby="programs">
+        <h2 id="programs">Computer programs</h2>
+        <ul class="cards">
+          <li><a class="card" href="/en/zvukolov/">
+            <img src="/zvukolov/logo.png" alt="" width="56" height="56">
+            <span class="card-text"><strong>Zvukolov</strong> <span>Extracts the sound from a video and uploads it to Soniox, where you read the text.</span></span>
+            <span class="card-tag">Windows</span>
+          </a></li>
         </ul>
-        <p class="more"><a href="/sluh-novosti/" hreflang="hr">Go to the news portal →</a></p>
       </section>
 
-      <section aria-labelledby="for-fun">
+      <section class="cat" aria-labelledby="sluh-novosti">
+        <h2 id="sluh-novosti">News and information</h2>
+        <ul class="cards">
+          <li><a class="card" href="/sluh-novosti/" hreflang="hr">
+            <img src="/sluh-novosti/icons/icon-192.png" alt="" width="56" height="56">
+            <span class="card-text"><strong lang="hr">Sluh novosti</strong> <span>News for deaf, hard of hearing and deafblind people and their families. Updated every hour, in Croatian.</span></span>
+            <span class="card-tag">Web</span>
+          </a></li>
+          <li><a class="card" href="/sluh-novosti/karta.html" hreflang="hr">
+            <img src="/ikone/karta.svg" alt="" width="56" height="56">
+            <span class="card-text"><strong>Map of associations</strong> <span>Associations of deaf and hard of hearing people in Croatia, with addresses. In Croatian.</span></span>
+            <span class="card-tag">Web</span>
+          </a></li>
+        </ul>
+      </section>
+
+      <section class="cat" aria-labelledby="for-fun">
         <h2 id="for-fun">Just for fun</h2>
-        <article class="fun-card">
-          <img src="/igra-znakova.jpg" alt="A golden throne made of hands inside a fortress on a wooden map of Croatia" width="1280" height="640" loading="lazy">
-          <div class="fun-body">
-            <h3><a href="/igra-znakova/" hreflang="hr">Igra znakova</a></h3>
-            <p>An animated 3D intro in the style of fantasy series: 22 towns rise from a map of Croatia, one for each member association of the Croatian federation of deaf and hard of hearing people, ending at a throne made of hands. About 2 minutes, in Croatian. Not official federation content.</p>
-            <p class="fun-more" aria-hidden="true">Watch the intro →</p>
-          </div>
-        </article>
+        <ul class="cards">
+          <li><a class="card" href="/igra-znakova/" hreflang="hr">
+            <img src="/ikone/igra-znakova.jpg" alt="" width="56" height="56">
+            <span class="card-text"><strong lang="hr">Igra znakova</strong> <span>An animated 3D intro with the towns of Croatia, about 2 minutes, in Croatian.</span></span>
+            <span class="card-tag">Web</span>
+          </a></li>
+        </ul>
       </section>
 
       <section aria-labelledby="contact">
@@ -107,7 +98,6 @@
   <footer class="site-footer">
     <div class="wrap">© 2026 Shoxi Labs · Visits are counted without cookies (Cloudflare Web Analytics) · <a href="https://ko-fi.com/shoxilabs" target="_blank" rel="noopener">☕ Buy me a coffee<span class="sr-only"> (opens in a new tab)</span></a></div>
   </footer>
-  <script src="/phone.js" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
