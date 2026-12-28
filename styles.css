@@ -8,7 +8,33 @@
   --signal: #3FB950;
   --measure: 46rem;
   --gutter: clamp(16px, 5vw, 48px);
+  color-scheme: dark;
 }
+
+/* Svijetli način: prema uređaju ili ručno (theme.js) */
+:root[data-theme="light"] {
+  --graphite: #E4F6E9;
+  --slate: #FFFFFF;
+  --line: #B4DBBF;
+  --fog: #23402D;
+  --muted: #43604D;
+  --paper: #0A2412;
+  --signal: #0B6B2B;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+  --graphite: #E4F6E9;
+  --slate: #FFFFFF;
+  --line: #B4DBBF;
+  --fog: #23402D;
+  --muted: #43604D;
+  --paper: #0A2412;
+  --signal: #0B6B2B;
+  color-scheme: light;
+  }
+}
+
 
 * { box-sizing: border-box; }
 
@@ -550,3 +576,47 @@ ul.tips b { color: var(--paper); }
   .wrap.has-aside > .site-header, .wrap.has-aside > main { grid-column: 2; }
   .wrap.has-aside > .side { grid-column: 3; }
 }
+
+/* Animacije su slike s tamnom podlogom i ostaju iste u oba načina */
+figure.scene { --graphite: #0D1117; --slate: #161B22; --fog: #C9D1D9; --muted: #8B949E; --paper: #F0F6FC; --signal: #3FB950; }
+
+/* Gumb za svijetli / tamni način */
+.lang { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.theme-btn {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: 0.4rem; padding: 0;
+  color: var(--paper); background: var(--slate); border: 1px solid var(--line); border-radius: 50%; cursor: pointer;
+}
+.theme-btn:hover { border-color: var(--signal); }
+.theme-btn:focus-visible { border-radius: 50%; }
+.theme-btn svg { width: 20px; height: 20px; }
+.brand { white-space: nowrap; }
+@media (max-width: 480px) {
+  .site-header, .header-right { gap: 0.6rem; }
+  .brand { gap: 0.4rem; }
+  .theme-btn { margin-left: 0.2rem; }
+}
+
+/* Naslovnica: ikone alata pokraj naslova. Novi alat = nova poveznica u .ikone (položaj --x, --y i širina --w u postocima) */
+.home .hero { display: grid; gap: 1.25rem 3rem; align-items: center; }
+.ikone { position: relative; width: 100%; max-width: 27rem; margin: 0 auto; aspect-ratio: 27 / 15; }
+.ikone a {
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%);
+  transform: rotate(var(--r)); transition: transform .2s;
+}
+.ikone a:hover { transform: scale(1.08); }
+.ikone img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 23%; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(5, 40, 18, .28); }
+.card, .card img { transition: transform .18s, box-shadow .18s, border-color .18s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(10, 60, 25, .16); }
+.card:hover img { transform: scale(1.07); }
+@media (min-width: 1000px) {
+  .home .hero { grid-template-columns: minmax(0, 1fr) 27rem; padding: 1.5rem 0 2.75rem; }
+  .home .hero h1 { font-size: 3.4rem; max-width: 12ch; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ikone a { animation: padni .6s cubic-bezier(.3, 1.45, .5, 1) calc(var(--i) * .13s) backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card img, .ikone a { transition: none; }
+  .card:hover, .card:hover img { transform: none; }
+}
+@keyframes padni { from { opacity: 0; transform: translateY(-60px) scale(.5); } }
