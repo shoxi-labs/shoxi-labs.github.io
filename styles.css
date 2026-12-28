@@ -221,6 +221,12 @@ ol.roadmap li.next .rm-tag { color: var(--signal); }
 ol.roadmap li.goal .rm-tag { background: var(--paper); color: var(--graphite); border-color: var(--paper); }
 .rm-note { color: var(--muted); font-size: 1rem; margin: 0 0 1rem; }
 
+/* Zašto ovo radim (naslovnica) */
+.story { background: var(--slate); border: 1px solid var(--line); border-left: 5px solid var(--signal); border-radius: 14px; padding: 1.4rem 1.5rem; }
+.story p { margin: 0 0 0.9rem; }
+.story p:last-child { margin: 0; }
+.story .story-sign { color: var(--paper); font-weight: 700; }
+
 /* Document pages */
 .doc { padding: 1rem 0 3rem; }
 .doc h1 {
