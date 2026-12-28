@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Titlomat – od teksta do titlova · Shoxi Labs</title>
-  <meta name="description" content="Besplatan program za Windows: dovučete .txt preuzet iz Sonioxa, a Titlomat od njega napravi titlove .srt za vaš video.">
+  <meta name="description" content="Besplatno, online ili kao program za Windows: dovučete .txt preuzet iz Sonioxa, a Titlomat od njega napravi titlove .srt za vaš video.">
   <link rel="canonical" href="https://shoxi-labs.github.io/titlomat/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shoxi Labs">
   <meta property="og:title" content="Titlomat – od teksta do titlova">
-  <meta property="og:description" content="Besplatan program za Windows: dovučete .txt preuzet iz Sonioxa, a Titlomat od njega napravi titlove .srt za vaš video.">
+  <meta property="og:description" content="Besplatno, online ili kao program za Windows: dovučete .txt preuzet iz Sonioxa, a Titlomat od njega napravi titlove .srt za vaš video.">
   <meta property="og:url" content="https://shoxi-labs.github.io/titlomat/">
   <meta property="og:image" content="https://shoxi-labs.github.io/titlomat/og.png">
   <meta property="og:image:width" content="1200">
@@ -19,9 +19,7 @@
   <link rel="icon" href="/titlomat/logo.png" type="image/png">
   <link rel="alternate" hreflang="hr" href="https://shoxi-labs.github.io/titlomat/">
   <link rel="alternate" hreflang="en" href="https://shoxi-labs.github.io/en/titlomat/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/atkinson.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/theme.js"></script>
   <style>
@@ -29,6 +27,7 @@
     .zv-get { display: inline-block; margin: 1.75rem 0 0.5rem; padding: 0.75rem 1.5rem; border-radius: 0.6rem; background: var(--signal); color: var(--graphite); font-weight: 700; text-decoration: none; }
     .zv-get:hover { background: var(--paper); color: var(--graphite); }
     .zv-note { color: var(--muted); font-size: 1rem; margin: 0; }
+    .zv-more { margin: 0 0 0.6rem; }
     .zv-shot { margin: 1.5rem 0 0; }
     .zv-shot img { display: block; width: 100%; max-width: 606px; height: auto; }
     .zv-warn { display: block; width: 100%; max-width: 606px; height: auto; font-family: inherit; }
@@ -76,7 +75,7 @@
       <div class="hero">
         <div>
         <img class="zv-logo" src="/titlomat/logo.png" alt="" width="96" height="96">
-        <p class="eyebrow">Shoxi Labs · Windows</p>
+        <p class="eyebrow">Shoxi Labs · Online i Windows</p>
         <h1>Titlomat</h1>
         <p class="lede">Dovučete .txt koji ste preuzeli iz Sonioxa, a Titlomat od njega napravi titlove za vaš video, na izvornom jeziku ili u prijevodu.</p>
         <p>Idealno za gluhe i nagluhe osobe te za sve koji žele gledati video s titlovima na svom jeziku, a gotovih titlova nema.</p>
@@ -84,15 +83,15 @@
           <li>Besplatno</li>
           <li>Bez oglasa</li>
           <li>Bez prijave</li>
-          <li>Tekst ostaje na vašem računalu</li>
-          <li>Za Windows 10 i 11</li>
+          <li>Tekst ostaje na vašem uređaju</li>
         </ul>
-        <a class="zv-get" href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Preuzmite Titlomat</a>
-        <p class="zv-note">Instalacija, manja od 1 MB. Treba vam i <a href="https://soniox.com/soniox-app">Soniox desktop</a>, program koji govor pretvara u tekst i prevodi ga, s vlastitim računom.<br>Ne želite instalirati? <a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat.zip">Preuzmite ZIP</a> i raspakirajte ga cijelog.</p>
+        <a class="zv-get" href="/titlomat/online/">Otvorite online</a>
+        <p class="zv-more"><a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Preuzmite za Windows</a></p>
+        <p class="zv-note">Online radi u pregledniku, na računalu i mobitelu, bez instalacije. Treba vam i <a href="https://soniox.com/soniox-app">Soniox</a>, program koji govor pretvara u tekst i prevodi ga, s vlastitim računom.</p>
         </div>
         <figure class="scene" id="zv">
           <svg viewBox="0 0 360 400" role="img" aria-labelledby="zvDesc">
-            <desc id="zvDesc">Fajl .txt dovuče se na prozor Titlomata, iz njega nastanu titlovi .srt, a zatim se vide na videu.</desc>
+            <desc id="zvDesc">Fajl .txt dovuče se na Titlomat, iz njega nastanu titlovi .srt, a zatim se vide na videu.</desc>
             <rect x="84" y="22" width="192" height="150" rx="14" fill="#161B22" stroke="#484F58" stroke-width="2"/>
             <text x="100" y="42" fill="#C9D1D9" font-size="12" font-weight="700">Titlomat</text>
             <circle cx="260" cy="38" r="4" fill="#484F58"/>
@@ -108,7 +107,7 @@
             <g class="vid"><path d="M150 70H196L212 86V134Q212 140 206 140H150Q144 140 144 134V76Q144 70 150 70Z" fill="#F0F6FC" stroke="#1B6FA8" stroke-width="2"/><text x="178" y="98" fill="#0D1117" font-size="14" font-weight="800" text-anchor="middle">.txt</text><path d="M154 112H164M170 112H202M154 124H164M170 124H194" stroke="#1B6FA8" stroke-width="4" stroke-linecap="round"/><path d="M204 128l0 20 5-5 4 9 4-2-4-9 7 0z" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.2"/></g>
           </svg>
           <div class="scene-foot">
-            <ol class="steps" id="zvSteps"><li><span>Dovučete .txt na Titlomat.</span></li><li><span>Titlomat složi titlove.</span></li><li><span>Titlovi .srt spreme se pokraj .txt fajla.</span></li><li><span>Gledate video s titlovima.</span></li></ol>
+            <ol class="steps" id="zvSteps"><li><span>Dovučete .txt na Titlomat.</span></li><li><span>Titlomat složi titlove.</span></li><li><span>Spremite titlove .srt.</span></li><li><span>Gledate video s titlovima.</span></li></ol>
             <button class="pause" id="zvPause" type="button" aria-pressed="false" data-pause="Zaustavi animaciju" data-play="Pokreni animaciju" hidden>Zaustavi animaciju</button>
           </div>
         </figure>
@@ -118,9 +117,10 @@
         <div>
           <h2 id="kako">Kako se koristi</h2>
           <ol class="how">
-            <li>Pokrenite preuzeti <strong>Titlomat-Setup.exe</strong> i kliknite „Instaliraj”. Ako Windows pokaže upozorenje, <a href="#upozorenje">ovako ga prođite</a>.</li>
-            <li>U Sonioxu odaberite <strong>Translator</strong>, otvorite prijevod videa, odaberite <strong>Full</strong> i kliknite <strong>Download</strong>. Uključite <strong>Timestamps</strong> (obavezno) i <strong>Speaker names</strong> (preporučeno, za crte u dijalogu). Odaberite <strong>Plain text (.txt)</strong>.</li>
-            <li>Pokrenite Titlomat (ikona s lisicom) i dovucite .txt na prozor. Titlovi se spreme pokraj njega.</li>
+            <li>U Sonioxu odaberite <strong>Translator</strong>, otvorite prijevod videa, odaberite <strong>Full</strong> i kliknite <strong>Download</strong>.</li>
+            <li>Uključite <strong>Timestamps</strong> (obavezno) i <strong>Speaker names</strong> (preporučeno, za crte u dijalogu). Odaberite <strong>Plain text (.txt)</strong>.</li>
+            <li>Otvorite <a href="/titlomat/online/">Titlomat online</a> ili program za Windows i dovucite .txt.</li>
+            <li>Online kliknite „Preuzmite titlove”. Program ih sam spremi pokraj .txt fajla.</li>
             <li>Stavite .srt u istu mapu kao video, s istim imenom, npr. film.mp4 i film.srt.</li>
             <li>Otvorite video u programu koji prikazuje titlove, npr. u besplatnom <a href="https://www.videolan.org/vlc/">VLC-u</a>.</li>
           </ol>
@@ -131,9 +131,11 @@
         </figure>
       </section>
 
-      <section class="zv-two" aria-labelledby="upozorenje">
+      <section class="zv-two" aria-labelledby="windows">
         <div>
-          <h2 id="upozorenje">Ako Windows pokaže upozorenje</h2>
+          <h2 id="windows">Program za Windows</h2>
+          <p>Radi u Windowsu 10 i 11, i bez interneta. <a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Preuzmite instalaciju</a> (manja od 1 MB), pokrenite je i kliknite „Instaliraj”. Ne želite instalirati? <a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat.zip">Preuzmite ZIP</a> i raspakirajte ga cijelog.</p>
+          <h3 id="upozorenje">Ako Windows pokaže upozorenje</h3>
           <p>Titlomat nema plaćeni digitalni potpis, pa Windows ne prepoznaje izdavača i može pokazati plavi prozor. Preuzimajte Titlomat samo s ove stranice.</p>
           <ol class="how">
             <li>Kliknite <strong>More info</strong> (na hrvatskom „Dodatne informacije” ili slično).</li>
@@ -149,9 +151,9 @@
       <section aria-labelledby="privatnost">
         <h2 id="privatnost">Privatnost</h2>
         <ul class="tips">
-          <li>Tekst i titlovi ostaju na vašem računalu. Titlomat ih nikamo ne šalje.</li>
+          <li>Tekst i titlovi ostaju na vašem uređaju. Titlomat ih nikamo ne šalje. Online verzija titlove radi u vašem pregledniku.</li>
           <li>Titlomat ne skuplja podatke o vama ni o vašim fajlovima.</li>
-          <li>Titlomat pri pokretanju sam provjeri postoji li nova verzija i javi vam ako postoji. Pritom s ove stranice pročita samo broj najnovije verzije i ne šalje podatke o vama ni o vašem tekstu. GitHub, na kojem je stranica, vidi vašu IP adresu, kao i kod svakog posjeta.</li>
+          <li>Program za Windows pri pokretanju sam provjeri postoji li nova verzija i javi vam ako postoji. Pritom s ove stranice pročita samo broj najnovije verzije i ne šalje podatke o vama ni o vašem tekstu. GitHub, na kojem je stranica, vidi vašu IP adresu, kao i kod svakog posjeta.</li>
           <li>GitHub broji koliko je puta program preuzet, bez podataka o tome tko ga je preuzeo.</li>
         </ul>
       </section>
@@ -159,21 +161,23 @@
       <section aria-labelledby="pitanja">
         <h2 id="pitanja">Česta pitanja</h2>
         <div class="faq">
-          <details><summary>Je li Titlomat besplatan?</summary><div class="faq-a"><p>Da. Smijete ga besplatno koristiti i dijeliti u nepromijenjenom obliku. Prodaja nije dopuštena. Soniox je zaseban program s vlastitim računom, cijenama i uvjetima.</p></div></details>
+          <details><summary>Online ili program za Windows?</summary><div class="faq-a"><p>Titlovi su isti. Online ne treba instalaciju i radi i na Macu, Linuxu i mobitelu. Program za Windows radi i bez interneta, a titlove sam spremi pokraj .txt fajla.</p></div></details>
+          <details><summary>Je li Titlomat besplatan?</summary><div class="faq-a"><p>Da. Smijete ga besplatno koristiti, a program i dijeliti u nepromijenjenom obliku. Prodaja nije dopuštena. Soniox je zaseban program s vlastitim računom, cijenama i uvjetima.</p></div></details>
           <details><summary>Prevodi li Titlomat?</summary><div class="faq-a"><p>Ne. Prevodi Soniox, a Titlomat od gotovog teksta napravi titlove. Jezik prijevoda odaberete u Sonioxu.</p></div></details>
           <details><summary>Što ako .txt ima dva jezika?</summary><div class="faq-a"><p>Titlomat vas tada pita želite li titlove u prijevodu ili na izvornom jeziku, i pokaže primjer oba.</p></div></details>
           <details><summary>Zašto neki titlovi malo kasne ili žure?</summary><div class="faq-a"><p>Soniox u .txt zapisuje samo početak odlomka, u cijelim sekundama. U dugom govoru jedne osobe Titlomat vremena procjenjuje po duljini teksta. U VLC-u titlove možete pomaknuti tipkama G i H.</p></div></details>
           <details><summary>Zašto neki titlovi imaju crte?</summary><div class="faq-a"><p>Kad dvije osobe brzo izmjenjuju kratke rečenice, Titlomat ih stavi u isti titl, svaku u svoj redak s crtom. Tako se stignu pročitati.</p></div></details>
           <details><summary>Radi li s drugim jezicima?</summary><div class="faq-a"><p>Da, s jezicima koje Soniox zapiše. Najviše smo ga isprobali na hrvatskom i engleskom.</p></div></details>
-          <details><summary>Mogu li dovući video?</summary><div class="faq-a"><p>Ne, samo .txt iz Sonioxa. Ako iz videa prvo trebate tekst, pomoći će vam <a href="/zvukolov/">Zvukolov</a>. Koristite samo sadržaj za koji imate pravo ili dopuštenje.</p></div></details>
-          <details><summary>Kako ukloniti Titlomat?</summary><div class="faq-a"><p>U postavkama Windowsa otvorite popis aplikacija i kod Titlomata odaberite uklanjanje. Titlovi koje ste napravili ostaju.</p></div></details>
-          <details><summary>Kako prijaviti grešku?</summary><div class="faq-a"><p>Napišite na shoxilabs.dev@gmail.com što se dogodilo i koja poruka piše u prozoru. Tekst videa šaljite samo ako u njemu nema ničeg osobnog.</p></div></details>
+          <details><summary>Mogu li dovući video?</summary><div class="faq-a"><p>Ne, samo .txt iz Sonioxa. Ako iz videa prvo trebate tekst, pomoći će vam <a href="/zvukolov/">Zvukolov</a>.</p></div></details>
+          <details><summary>Smijem li raditi titlove za tuđe filmove i serije?</summary><div class="faq-a"><p>Koristite samo sadržaj za koji imate pravo ili dopuštenje. Prevedene titlove tuđih filmova i serija nemojte dijeliti bez dopuštenja vlasnika prava.</p></div></details>
+          <details><summary>Kako ukloniti program za Windows?</summary><div class="faq-a"><p>U postavkama Windowsa otvorite popis aplikacija i kod Titlomata odaberite uklanjanje. Titlovi koje ste napravili ostaju.</p></div></details>
+          <details><summary>Kako prijaviti grešku?</summary><div class="faq-a"><p>Napišite na shoxilabs.dev@gmail.com što se dogodilo i koja poruka piše na zaslonu. Tekst videa šaljite samo ako u njemu nema ničeg osobnog.</p></div></details>
         </div>
       </section>
 
       <section aria-labelledby="licence">
         <h2 id="licence">Napomene</h2>
-        <p>Titlomat nije službeni proizvod tvrtke Soniox niti je s njom povezan. Naziv Soniox pripada njegovu vlasniku. Program koristite na vlastitu odgovornost.</p>
+        <p>Titlomat nije službeni proizvod tvrtke Soniox niti je s njom povezan. Naziv Soniox pripada njegovu vlasniku. Titlomat koristite na vlastitu odgovornost.</p>
       </section>
     </main>
   </div>
