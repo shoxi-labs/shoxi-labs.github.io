@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titlomat online – .txt to .srt subtitles · Shoxi Labs</title>
+  <meta name="description" content="Turn a .txt from Soniox into .srt subtitles in your browser, free and with nothing to install. The file stays on your device.">
+  <link rel="canonical" href="https://shoxi-labs.github.io/en/titlomat/online/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shoxi Labs">
+  <meta property="og:title" content="Titlomat online">
+  <meta property="og:description" content="Turn a .txt from Soniox into .srt subtitles in your browser, free and with nothing to install. The file stays on your device.">
+  <meta property="og:url" content="https://shoxi-labs.github.io/en/titlomat/online/">
+  <meta property="og:image" content="https://shoxi-labs.github.io/titlomat/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/titlomat/logo.png" type="image/png">
+  <link rel="alternate" hreflang="hr" href="https://shoxi-labs.github.io/titlomat/online/">
+  <link rel="alternate" hreflang="en" href="https://shoxi-labs.github.io/en/titlomat/online/">
+  <link rel="stylesheet" href="/fonts/atkinson.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js"></script>
+  <style>
+    :root { --warn: #F2CC60; --edge: #5A6472; --drop: #14261B; }
+    :root[data-theme="light"] { --warn: #7F4800; --edge: #6B8A75; --drop: #CFEBD7; }
+    @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --warn: #7F4800; --edge: #6B8A75; --drop: #CFEBD7; } }
+    main { padding: 1rem 0 3rem; }
+    h1 { color: var(--paper); font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0.5rem 0 0.6rem; }
+    .lede { font-size: 1.25rem; margin: 0 0 1.5rem; }
+    .back { margin: 0; }
+    .zone { background: var(--slate); border: 2px dashed var(--edge); border-radius: 1rem; padding: 2rem clamp(1rem, 4vw, 2rem); text-align: center; }
+    .zone.over { border-color: var(--signal); background: var(--drop); }
+    .zone.done { border-style: solid; }
+    .zone > img { display: block; margin: 0 auto 0.75rem; border-radius: 16px; }
+    .zone h2 { margin: 0 0 0.3rem; font-size: 1.5rem; color: var(--paper); }
+    .zone h2.good { color: var(--signal); }
+    .zone h2.warn { color: var(--warn); }
+    .zone p { margin: 0; }
+    .zone ul { list-style: none; margin: 1rem 0 0; padding: 0; overflow-wrap: anywhere; }
+    .zone ul:empty, .zone [hidden] { display: none; }
+    .zone li { margin: 0.3rem 0; }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.25rem; }
+    .row button { font: inherit; font-weight: 700; padding: 0.7rem 1.4rem; border-radius: 0.6rem; border: 1px solid var(--edge); background: transparent; color: var(--paper); cursor: pointer; overflow-wrap: anywhere; }
+    .row button:hover { border-color: var(--paper); }
+    .row button.main { background: var(--signal); border-color: var(--signal); color: var(--graphite); }
+    .row button.main:hover { background: var(--paper); border-color: var(--paper); }
+    .view { margin-top: 1.5rem; max-height: 17rem; overflow: auto; text-align: left; background: var(--graphite); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.4rem 1rem; }
+    .view div { display: grid; grid-template-columns: 5.2rem 1fr; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+    .view div:last-child { border-bottom: 0; }
+    .view span { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .view b { font-weight: 400; color: var(--paper); white-space: pre-line; }
+    .small { color: var(--muted); font-size: 1rem; margin: 0.9rem 0 0; }
+    main > h2 { margin: 2.25rem 0 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/en/"><img class="brand-mark" src="/fox.png" alt="" width="34" height="34"> Shoxi Labs</a>
+      <nav class="lang" aria-label="Language">
+        <a href="/titlomat/online/" lang="hr">HR</a> / <a href="/en/titlomat/online/" aria-current="true">EN</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="back"><a href="/en/titlomat/">‹ About Titlomat</a></p>
+      <h1>Titlomat online</h1>
+      <p class="lede">Turn a .txt from Soniox into .srt subtitles for your video, with nothing to install.</p>
+      <div class="zone" id="zone">
+        <img src="/titlomat/logo.png" alt="" width="72" height="72">
+        <div role="status">
+          <h2 id="head"></h2>
+          <p id="text"></p>
+        </div>
+        <noscript><p>Titlomat online needs JavaScript turned on in your browser.</p></noscript>
+        <ul id="choice"></ul>
+        <ul id="files"></ul>
+        <div class="row" id="row"></div>
+        <input id="file" type="file" accept=".txt,text/plain" multiple hidden>
+        <div class="view" id="view" tabindex="0" role="region" aria-label="Subtitle preview" hidden></div>
+      </div>
+      <p class="small">The file stays on your device. The subtitles are made in your browser, and the text is not sent anywhere.</p>
+
+      <h2>How to use it</h2>
+      <ol class="how">
+        <li>In Soniox, choose <strong>Translator</strong>, open the translation of your video, choose <strong>Full</strong> and click <strong>Download</strong>.</li>
+        <li>Turn on <strong>Timestamps</strong> (required) and <strong>Speaker names</strong> (recommended, for the dashes in dialogue). Choose <strong>Plain text (.txt)</strong>.</li>
+        <li>Drop the .txt here and click “Download subtitles”.</li>
+        <li>Put the .srt in the same folder as the video, with the same name, such as film.mp4 and film.srt.</li>
+      </ol>
+
+      <h2>Notes</h2>
+      <p>Use only content you have the right or permission to use. Please do not share translated subtitles of films and series by others without permission from the rights holder.</p>
+      <p>Titlomat is not an official Soniox product and is not affiliated with Soniox. You use it at your own risk.</p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Shoxi Labs · <a href="mailto:shoxilabs.dev@gmail.com?subject=Titlomat">shoxilabs.dev@gmail.com</a> · Visits are counted without cookies (Cloudflare Web Analytics)</div>
+  </footer>
+  <script src="/titlomat/online/core.js"></script>
+  <script src="/titlomat/online/app.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

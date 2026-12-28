@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Titlomat – from text to subtitles · Shoxi Labs</title>
-  <meta name="description" content="A free Windows program: drop a .txt downloaded from Soniox, and Titlomat turns it into .srt subtitles for your video.">
+  <meta name="description" content="Free, online or as a Windows program: drop a .txt downloaded from Soniox, and Titlomat turns it into .srt subtitles for your video.">
   <link rel="canonical" href="https://shoxi-labs.github.io/en/titlomat/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shoxi Labs">
   <meta property="og:title" content="Titlomat – from text to subtitles">
-  <meta property="og:description" content="A free Windows program: drop a .txt downloaded from Soniox, and Titlomat turns it into .srt subtitles for your video.">
+  <meta property="og:description" content="Free, online or as a Windows program: drop a .txt downloaded from Soniox, and Titlomat turns it into .srt subtitles for your video.">
   <meta property="og:url" content="https://shoxi-labs.github.io/en/titlomat/">
   <meta property="og:image" content="https://shoxi-labs.github.io/titlomat/og.png">
   <meta property="og:image:width" content="1200">
@@ -19,9 +19,7 @@
   <link rel="icon" href="/titlomat/logo.png" type="image/png">
   <link rel="alternate" hreflang="hr" href="https://shoxi-labs.github.io/titlomat/">
   <link rel="alternate" hreflang="en" href="https://shoxi-labs.github.io/en/titlomat/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/atkinson.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/theme.js"></script>
   <style>
@@ -29,6 +27,7 @@
     .zv-get { display: inline-block; margin: 1.75rem 0 0.5rem; padding: 0.75rem 1.5rem; border-radius: 0.6rem; background: var(--signal); color: var(--graphite); font-weight: 700; text-decoration: none; }
     .zv-get:hover { background: var(--paper); color: var(--graphite); }
     .zv-note { color: var(--muted); font-size: 1rem; margin: 0; }
+    .zv-more { margin: 0 0 0.6rem; }
     .zv-shot { margin: 1.5rem 0 0; }
     .zv-shot img { display: block; width: 100%; max-width: 606px; height: auto; }
     .zv-warn { display: block; width: 100%; max-width: 606px; height: auto; font-family: inherit; }
@@ -76,7 +75,7 @@
       <div class="hero">
         <div>
         <img class="zv-logo" src="/titlomat/logo.png" alt="" width="96" height="96">
-        <p class="eyebrow">Shoxi Labs · Windows</p>
+        <p class="eyebrow">Shoxi Labs · Online and Windows</p>
         <h1>Titlomat</h1>
         <p class="lede">Drop a .txt you downloaded from Soniox, and Titlomat turns it into subtitles for your video, in the original language or translated.</p>
         <p>Ideal for deaf and hard of hearing people, and for anyone who wants to watch a video with subtitles in their own language when none exist.</p>
@@ -84,15 +83,15 @@
           <li>Free</li>
           <li>No ads</li>
           <li>No account</li>
-          <li>Your text stays on your computer</li>
-          <li>For Windows 10 and 11</li>
+          <li>Your text stays on your device</li>
         </ul>
-        <a class="zv-get" href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Download Titlomat</a>
-        <p class="zv-note">Installer, less than 1 MB. You also need <a href="https://soniox.com/soniox-app">Soniox desktop</a>, an app that turns speech into text and translates it, with your own account.<br>Prefer not to install? <a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat.zip">Download the ZIP</a> and extract all of it.</p>
+        <a class="zv-get" href="/en/titlomat/online/">Open online</a>
+        <p class="zv-more"><a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Download for Windows</a></p>
+        <p class="zv-note">The online version runs in your browser, on a computer or phone, with nothing to install. You also need <a href="https://soniox.com/soniox-app">Soniox</a>, an app that turns speech into text and translates it, with your own account.</p>
         </div>
         <figure class="scene" id="zv">
           <svg viewBox="0 0 360 400" role="img" aria-labelledby="zvDesc">
-            <desc id="zvDesc">A .txt file is dropped on the Titlomat window, it becomes .srt subtitles, and they appear on the video.</desc>
+            <desc id="zvDesc">A .txt file is dropped on Titlomat, it becomes .srt subtitles, and they appear on the video.</desc>
             <rect x="84" y="22" width="192" height="150" rx="14" fill="#161B22" stroke="#484F58" stroke-width="2"/>
             <text x="100" y="42" fill="#C9D1D9" font-size="12" font-weight="700">Titlomat</text>
             <circle cx="260" cy="38" r="4" fill="#484F58"/>
@@ -108,7 +107,7 @@
             <g class="vid"><path d="M150 70H196L212 86V134Q212 140 206 140H150Q144 140 144 134V76Q144 70 150 70Z" fill="#F0F6FC" stroke="#1B6FA8" stroke-width="2"/><text x="178" y="98" fill="#0D1117" font-size="14" font-weight="800" text-anchor="middle">.txt</text><path d="M154 112H164M170 112H202M154 124H164M170 124H194" stroke="#1B6FA8" stroke-width="4" stroke-linecap="round"/><path d="M204 128l0 20 5-5 4 9 4-2-4-9 7 0z" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.2"/></g>
           </svg>
           <div class="scene-foot">
-            <ol class="steps" id="zvSteps"><li><span>You drop a .txt on Titlomat.</span></li><li><span>Titlomat builds the subtitles.</span></li><li><span>The .srt is saved next to the .txt.</span></li><li><span>You watch the video with subtitles.</span></li></ol>
+            <ol class="steps" id="zvSteps"><li><span>You drop a .txt on Titlomat.</span></li><li><span>Titlomat builds the subtitles.</span></li><li><span>You save the .srt subtitles.</span></li><li><span>You watch the video with subtitles.</span></li></ol>
             <button class="pause" id="zvPause" type="button" aria-pressed="false" data-pause="Pause animation" data-play="Play animation" hidden>Pause animation</button>
           </div>
         </figure>
@@ -118,9 +117,10 @@
         <div>
           <h2 id="kako">How to use it</h2>
           <ol class="how">
-            <li>Run the downloaded <strong>Titlomat-Setup.exe</strong> and click “Install”. If Windows shows a warning, <a href="#upozorenje">here is what to do</a>.</li>
-            <li>In Soniox, choose <strong>Translator</strong>, open the translation of your video, choose <strong>Full</strong> and click <strong>Download</strong>. Turn on <strong>Timestamps</strong> (required) and <strong>Speaker names</strong> (recommended, for the dashes in dialogue). Choose <strong>Plain text (.txt)</strong>.</li>
-            <li>Start Titlomat (the fox icon) and drop the .txt on the window. The subtitles are saved next to it.</li>
+            <li>In Soniox, choose <strong>Translator</strong>, open the translation of your video, choose <strong>Full</strong> and click <strong>Download</strong>.</li>
+            <li>Turn on <strong>Timestamps</strong> (required) and <strong>Speaker names</strong> (recommended, for the dashes in dialogue). Choose <strong>Plain text (.txt)</strong>.</li>
+            <li>Open <a href="/en/titlomat/online/">Titlomat online</a> or the Windows program and drop the .txt.</li>
+            <li>Online, click “Download subtitles”. The program saves them next to the .txt by itself.</li>
             <li>Put the .srt in the same folder as the video, with the same name, such as film.mp4 and film.srt.</li>
             <li>Open the video in a player that shows subtitles, such as the free <a href="https://www.videolan.org/vlc/">VLC</a>.</li>
           </ol>
@@ -131,9 +131,11 @@
         </figure>
       </section>
 
-      <section class="zv-two" aria-labelledby="upozorenje">
+      <section class="zv-two" aria-labelledby="windows">
         <div>
-          <h2 id="upozorenje">If Windows shows a warning</h2>
+          <h2 id="windows">Windows program</h2>
+          <p>It runs on Windows 10 and 11, also without internet. <a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Download the installer</a> (less than 1 MB), run it and click “Install”. Prefer not to install? <a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat.zip">Download the ZIP</a> and extract all of it.</p>
+          <h3 id="upozorenje">If Windows shows a warning</h3>
           <p>Titlomat has no paid digital signature, so Windows does not recognise the publisher and may show a blue window. Download Titlomat only from this page.</p>
           <ol class="how">
             <li>Click <strong>More info</strong>.</li>
@@ -149,9 +151,9 @@
       <section aria-labelledby="privatnost">
         <h2 id="privatnost">Privacy</h2>
         <ul class="tips">
-          <li>Your text and subtitles stay on your computer. Titlomat does not send them anywhere.</li>
+          <li>Your text and subtitles stay on your device. Titlomat does not send them anywhere. The online version makes the subtitles in your browser.</li>
           <li>Titlomat does not collect data about you or your files.</li>
-          <li>When Titlomat starts, it checks for a new version by itself and tells you if there is one. It only reads the latest version number from this site and sends no data about you or your text. GitHub, which hosts the site, sees your IP address, as with any visit.</li>
+          <li>When the Windows program starts, it checks for a new version by itself and tells you if there is one. It only reads the latest version number from this site and sends no data about you or your text. GitHub, which hosts the site, sees your IP address, as with any visit.</li>
           <li>GitHub counts how many times the program was downloaded, without telling us who downloaded it.</li>
         </ul>
       </section>
@@ -159,21 +161,23 @@
       <section aria-labelledby="pitanja">
         <h2 id="pitanja">Questions</h2>
         <div class="faq">
-          <details><summary>Is Titlomat free?</summary><div class="faq-a"><p>Yes. You may use it and share it unchanged for free. Selling it is not allowed. Soniox is a separate program with its own account, prices and terms.</p></div></details>
+          <details><summary>Online or the Windows program?</summary><div class="faq-a"><p>The subtitles are the same. The online version needs no installation and also works on Mac, Linux and phones. The Windows program works without internet too, and saves the subtitles next to the .txt by itself.</p></div></details>
+          <details><summary>Is Titlomat free?</summary><div class="faq-a"><p>Yes. You may use it for free, and share the program unchanged. Selling it is not allowed. Soniox is a separate program with its own account, prices and terms.</p></div></details>
           <details><summary>Does Titlomat translate?</summary><div class="faq-a"><p>No. Soniox translates, and Titlomat turns the finished text into subtitles. You choose the target language in Soniox.</p></div></details>
           <details><summary>What if the .txt has two languages?</summary><div class="faq-a"><p>Titlomat asks whether you want subtitles in the translation or the original language, and shows a sample of both.</p></div></details>
           <details><summary>Why are some subtitles a little early or late?</summary><div class="faq-a"><p>Soniox writes only the start of each paragraph in the .txt, in whole seconds. In a long speech by one person, Titlomat estimates the times from the length of the text. In VLC you can shift the subtitles with the G and H keys.</p></div></details>
           <details><summary>Why do some subtitles have dashes?</summary><div class="faq-a"><p>When two people quickly exchange short sentences, Titlomat puts them in one subtitle, each on its own line with a dash. That leaves time to read them.</p></div></details>
           <details><summary>Does it work with other languages?</summary><div class="faq-a"><p>Yes, with the languages Soniox can write. We have tested it mostly with Croatian and English.</p></div></details>
-          <details><summary>Can I drop a video?</summary><div class="faq-a"><p>No, only a .txt from Soniox. If you first need the text of a video, <a href="/en/zvukolov/">Zvukolov</a> can help. Use only content you have the right or permission to use.</p></div></details>
-          <details><summary>How do I remove Titlomat?</summary><div class="faq-a"><p>In Windows settings, open the list of apps and uninstall Titlomat. The subtitles you made stay.</p></div></details>
-          <details><summary>How do I report a problem?</summary><div class="faq-a"><p>Write to shoxilabs.dev@gmail.com what happened and which message the window shows. Send the text of a video only if there is nothing personal in it.</p></div></details>
+          <details><summary>Can I drop a video?</summary><div class="faq-a"><p>No, only a .txt from Soniox. If you first need the text of a video, <a href="/en/zvukolov/">Zvukolov</a> can help.</p></div></details>
+          <details><summary>May I make subtitles for films and series by others?</summary><div class="faq-a"><p>Use only content you have the right or permission to use. Please do not share translated subtitles of films and series by others without permission from the rights holder.</p></div></details>
+          <details><summary>How do I remove the Windows program?</summary><div class="faq-a"><p>In Windows settings, open the list of apps and uninstall Titlomat. The subtitles you made stay.</p></div></details>
+          <details><summary>How do I report a problem?</summary><div class="faq-a"><p>Write to shoxilabs.dev@gmail.com what happened and which message you see. Send the text of a video only if there is nothing personal in it.</p></div></details>
         </div>
       </section>
 
       <section aria-labelledby="licence">
         <h2 id="licence">Notes</h2>
-        <p>Titlomat is not an official Soniox product and is not affiliated with Soniox. The Soniox name belongs to its owner. You use the program at your own risk.</p>
+        <p>Titlomat is not an official Soniox product and is not affiliated with Soniox. The Soniox name belongs to its owner. You use Titlomat at your own risk.</p>
       </section>
     </main>
   </div>
