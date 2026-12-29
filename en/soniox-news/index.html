@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>New in Soniox · Shoxi Labs</title>
-  <meta name="description" content="What is new in the Soniox apps, in short. First, what helps deaf and hard of hearing people most, and where to turn it on.">
+  <meta name="description" content="What is new in the Soniox apps, in short. With notes on where to turn things on.">
   <link rel="canonical" href="https://shoxi-labs.github.io/en/soniox-news/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shoxi Labs">
   <meta property="og:title" content="New in Soniox">
-  <meta property="og:description" content="What is new in the Soniox apps, in short. First, what helps deaf and hard of hearing people most, and where to turn it on.">
+  <meta property="og:description" content="What is new in the Soniox apps, in short. With notes on where to turn things on.">
   <meta property="og:url" content="https://shoxi-labs.github.io/en/soniox-news/">
   <meta property="og:image" content="https://shoxi-labs.github.io/soniox-novosti/og-en.png">
   <meta property="og:image:width" content="1200">
@@ -31,19 +31,6 @@
     .hero { padding-bottom: 2.25rem; }
     .hero h1, .hero .lede { max-width: none; }
     .sn-ver { color: var(--muted); margin: -0.9rem 0 1.5rem; }
-    .sn-sub { font-size: 1.2rem; margin: 0 0 0.8rem; }
-    .sn-top { list-style: none; margin: 0 0 2.25rem; padding: 0; display: grid; gap: 0.75rem; }
-    .sn-top li { background: var(--slate); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1.1rem 1.2rem; }
-    .sn-top h4 { color: var(--paper); font-size: 1.2rem; line-height: 1.3; margin: 0 0 0.35rem; }
-    .sn-top p { margin: 0; }
-    .sn-where { margin: 0.8rem 0 0; padding: 0.7rem 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.8rem; font-size: 1rem; line-height: 1.45; }
-    .sn-where dt { color: var(--signal); font-weight: 700; }
-    .sn-where dd { margin: 0; }
-    .sn-where b { color: var(--paper); }
-    .sn-more { display: grid; gap: 1.5rem 3rem; }
-    .sn-more h4 { color: var(--signal); font-size: 1.05rem; margin: 0 0 0.3rem; }
-    .sn-more ul { margin: 0; padding-left: 1.2rem; }
-    .sn-more li { margin: 0.35rem 0; }
     .sn-src { margin: 1.75rem 0 0; }
     .sn-push { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 1.5rem 0 0; }
     .sn-bell { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.3rem; font: inherit; font-weight: 700; color: var(--graphite); background: var(--signal); border: 2px solid var(--signal); border-radius: 0.6rem; cursor: pointer; }
@@ -53,9 +40,17 @@
     .sn-push[hidden] { display: none; }
     @media (min-width: 1000px) {
       .wrap { max-width: calc(68.75rem + 2 * var(--gutter)); }
-      .sn-top { grid-template-columns: 1fr 1fr; }
-      .sn-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+    .sn-row { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+    .sn-row:last-of-type { padding-bottom: 0; }
+    .sn-row h3 { margin: 0 0 .7rem; color: var(--signal); font-size: 1.15rem; }
+    .sn-list { margin: 0; padding-left: 1.25rem; }
+    .sn-list li { margin: 0 0 .8rem; }
+    .sn-list li:last-child { margin-bottom: 0; }
+    .sn-list li::marker { color: var(--signal); }
+    .sn-how { display: block; margin-top: .15rem; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+    .sn-how b { color: var(--fog); font-weight: 600; }
+    @media (min-width: 800px) { .sn-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 2rem; } }
   </style>
 </head>
 <body>
@@ -70,7 +65,7 @@
       <p class="to-home"><a href="/en/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Home</a></p>
       <div class="hero">
         <h1>New in Soniox</h1>
-        <p class="lede">What has changed in the Soniox apps, in short. First, what helps deaf and hard of hearing people most.</p>
+        <p class="lede">What has changed in the Soniox apps, in short.</p>
         <p class="sn-note">This is not an official Soniox page. Shoxi Labs sums up the news in its own words. For the full list, see the <a href="https://app.soniox.com/help-center/changelog">Soniox changelog</a>.</p>
         <div class="sn-push" id="push" hidden>
           <button class="sn-bell" id="bell" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.500 7 2.500 7h-17S6 15 6 9M10 20a2.200 2.200 0 0 0 4 0"/></svg><span>Turn on notifications</span></button>
@@ -82,70 +77,41 @@
         <h2 id="december-2026">December 2026</h2>
         <p class="sn-ver">Mobile app 3.10 and desktop app 1.7</p>
 
-        <h3 class="sn-sub">Most useful if you are deaf or hard of hearing</h3>
-        <ul class="sn-top">
-          <li>
-            <h4>Live text is easier to read</h4>
-            <p>The newest words can now stand out more while Soniox is still checking them.</p>
-            <dl class="sn-where">
-              <dt>Phone</dt><dd>While recording, tap the icon at the top right, then <b>Contrast mode</b> and <b>High contrast</b>.</dd>
-              <dt>Computer</dt><dd><b>Recording settings</b> beside the record button, then <b>Contrast mode</b> and <b>High contrast</b>.</dd>
-            </dl>
-          </li>
-          <li>
-            <h4>The text carries on after an internet dropout</h4>
-            <p>If you go offline for a moment, Soniox connects again by itself and keeps writing. Nothing said in the meantime is lost.</p>
-            <dl class="sn-where">
-              <dt>Phone and computer</dt><dd>Works by itself, nothing to turn on.</dd>
-            </dl>
-          </li>
-          <li>
-            <h4>Text keeps coming with the screen locked <span class="plus-tag">PRO</span></h4>
-            <p>Live text no longer has to stop when you open another app or lock your phone. It uses more battery.</p>
-            <dl class="sn-where">
-              <dt>Phone</dt><dd><b>Profile</b>, then turn on <b>Transcribe in background</b>. Needs the Pro plan.</dd>
-            </dl>
-          </li>
-          <li>
-            <h4>Only the translation on screen</h4>
-            <p>When you translate a foreign language, you can hide the original text and leave more room for the translation.</p>
-            <dl class="sn-where">
-              <dt>Phone</dt><dd>When translating into one language, collapse the original text. The app remembers it.</dd>
-            </dl>
-          </li>
-        </ul>
-
-        <h3 class="sn-sub">Other news</h3>
-        <div class="sn-more">
-          <div>
-            <h4>Phone</h4>
-            <ul>
-              <li>You can sort recordings into projects, just like on a computer.</li>
-              <li>You can use the Soniox keyboard without starting the app first.</li>
-              <li>A recording is more likely to be saved if the app closes.</li>
-              <li>The languages you pick most are at the top.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Computer</h4>
-            <ul>
-              <li>A dark look, matching your system or set by you.</li>
-              <li>No need to hold a key while dictating: one press starts, another stops.</li>
-              <li>You can remove the sound of a recording and still have the text.</li>
-              <li>You choose the spoken language right beside the record button.</li>
-              <li>The translator also has a narrower, compact view.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Phone and computer</h4>
-            <ul>
-              <li>You can hide speakers, languages and times next to the text.</li>
-              <li>You can switch off a link you shared whenever you like.</li>
-              <li>You can download summaries and other AI results together with the text.</li>
-              <li>Claude and ChatGPT can read your saved texts, if you allow it.</li>
-              <li>Arabic, Hebrew and similar languages now read properly from right to left.</li>
-            </ul>
-          </div>
+        <div class="sn-row">
+          <h3>Phone and computer</h3>
+          <ul class="sn-list">
+            <li>Live text is easier to read: the newest words can stand out more while Soniox is still checking them.
+              <span class="sn-how">Phone: while recording, tap the icon at the top right, then <b>Contrast mode</b> and <b>High contrast</b>.<br>Computer: <b>Recording settings</b> beside the record button, then <b>Contrast mode</b> and <b>High contrast</b>.</span></li>
+            <li>The text carries on after an internet dropout. Soniox connects again by itself, and nothing said in the meantime is lost.</li>
+            <li>You can hide speakers, languages and times next to the text.</li>
+            <li>You can switch off a link you shared whenever you like.</li>
+            <li>You can download summaries and other AI results together with the text.</li>
+            <li>Claude and ChatGPT can read your saved texts, if you allow it.</li>
+            <li>Arabic, Hebrew and similar languages now read properly from right to left.</li>
+          </ul>
+        </div>
+        <div class="sn-row">
+          <h3>Phone</h3>
+          <ul class="sn-list">
+            <li>Text keeps coming when the screen is locked or you open another app. It uses more battery. <span class="plus-tag">PRO</span>
+              <span class="sn-how"><b>Profile</b>, then turn on <b>Transcribe in background</b>. Needs the Pro plan.</span></li>
+            <li>You can keep only the translation on screen. Hide the original text and there is more room for the translation.
+              <span class="sn-how">When translating into one language, collapse the original text. The app remembers it.</span></li>
+            <li>You can sort recordings into projects, just like on a computer.</li>
+            <li>You can use the Soniox keyboard without starting the app first.</li>
+            <li>A recording is more likely to be saved if the app closes.</li>
+            <li>The languages you pick most are at the top.</li>
+          </ul>
+        </div>
+        <div class="sn-row">
+          <h3>Computer</h3>
+          <ul class="sn-list">
+            <li>A dark look, matching your system or set by you.</li>
+            <li>No need to hold a key while dictating: one press starts, another stops.</li>
+            <li>You can remove the sound of a recording and still have the text.</li>
+            <li>You choose the spoken language right beside the record button.</li>
+            <li>The translator also has a narrower, compact view.</li>
+          </ul>
         </div>
         <p class="sn-src"><a href="https://app.soniox.com/help-center/changelog#december-2026">Original: December 2026</a></p>
       </section>
