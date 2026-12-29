@@ -19,6 +19,8 @@
   <link rel="icon" href="/soniox-novosti/ikona.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/soniox-novosti/ikona-192.png">
   <link rel="manifest" href="/en/soniox-news/manifest.webmanifest">
+  <!-- Manifest treba samo iPhoneu i iPadu (obavijesti). Drugdje se miče, da preglednik ne nudi instalaciju. -->
+  <script>if (!/apple/i.test(navigator.vendor)) document.querySelector('link[rel="manifest"]').remove()</script>
   <link rel="alternate" hreflang="hr" href="https://shoxi-labs.github.io/soniox-novosti/">
   <link rel="alternate" hreflang="en" href="https://shoxi-labs.github.io/en/soniox-news/">
   <link rel="stylesheet" href="/fonts/atkinson.css">
