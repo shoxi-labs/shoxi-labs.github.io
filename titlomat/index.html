@@ -30,6 +30,7 @@
     .zv-more { margin: 0 0 0.6rem; }
     .zv-shot { margin: 1.5rem 0 0; }
     .zv-shot img { display: block; width: 100%; max-width: 606px; height: auto; }
+    .zv-online img { border: 1px solid var(--line); border-radius: 10px; }
     .zv-warn { display: block; width: 100%; max-width: 606px; height: auto; font-family: inherit; }
     .zv-shot figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
     /* Ista širina kao početna stranica; tekst i slika stoje jedno pokraj drugoga */
@@ -38,6 +39,7 @@
       .hero, .zv-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 4rem; align-items: center; }
       .hero { grid-template-columns: minmax(0, 1fr) 26rem; }
       .hero figure.scene, .zv-two .zv-shot { margin: 0; }
+      .zv-two .zv-crtez { margin-top: 1.5rem; }
       .zv-two { align-items: start; }
       .faq, ul.tips { max-width: none; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; align-items: start; }
       ul.tips { display: grid; column-gap: 4rem; }
@@ -127,9 +129,9 @@
             <li>Otvorite video u programu koji prikazuje titlove, npr. u besplatnom <a href="https://www.videolan.org/vlc/">VLC-u</a>.</li>
           </ol>
         </div>
-        <figure class="zv-shot">
-          <img src="/titlomat/prozor.png" alt="Prozor Titlomata s logotipom lisice i poljem u koje se dovuče .txt fajl." width="604" height="551" loading="lazy">
-          <figcaption>Titlomat 1.0 u Windowsima.</figcaption>
+        <figure class="zv-shot zv-online">
+          <img src="/titlomat/online.png" alt="Titlomat online: polje u koje se dovuče .txt fajl i gumb „Odaberite .txt”." width="700" height="645" loading="lazy">
+          <figcaption>Titlomat online u pregledniku.</figcaption>
         </figure>
       </section>
 
@@ -143,10 +145,14 @@
             <li>Kliknite <strong>More info</strong> (na hrvatskom „Dodatne informacije” ili slično).</li>
             <li>Kliknite gumb <strong>Run anyway</strong> koji se tada pojavi.</li>
           </ol>
-        </div>
-        <figure class="zv-shot">
+        <figure class="zv-shot zv-crtez">
           <svg class="zv-warn" viewBox="0 0 600 190" role="img" aria-label="Pojednostavljen crtež: prvo se klikne More info, a zatim Run anyway."><g transform="translate(0 0)"><rect width="270" height="190" rx="6" fill="#0B5CAD"/><rect x="20" y="24" width="170" height="10" rx="5" fill="#FFFFFF"/><rect x="20" y="52" width="226" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="66" width="190" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><text x="22" y="101" font-size="14" fill="#FFFFFF" text-decoration="underline">More info</text><rect x="13" y="82" width="82" height="30" rx="8" fill="none" stroke="#7BD85A" stroke-width="3"/><circle cx="116" cy="97" r="12" fill="#7BD85A"/><text x="116" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#0D1117">1</text></g><path d="M284 95H314M306 87L315 95L306 103" fill="none" stroke="#C9D1D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(330 0)"><rect width="270" height="190" rx="6" fill="#0B5CAD"/><rect x="20" y="24" width="170" height="10" rx="5" fill="#FFFFFF"/><rect x="20" y="52" width="226" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="66" width="190" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="92" width="150" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="146" y="140" width="106" height="30" fill="#2F7DCB" stroke="#FFFFFF"/><text x="199" y="160" text-anchor="middle" font-size="14" fill="#FFFFFF">Run anyway</text><rect x="139" y="133" width="120" height="44" rx="8" fill="none" stroke="#7BD85A" stroke-width="3"/><circle cx="118" cy="155" r="12" fill="#7BD85A"/><text x="118" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#0D1117">2</text></g></svg>
           <figcaption>Crtež. Na vašem računalu prozor može izgledati malo drukčije.</figcaption>
+        </figure>
+        </div>
+        <figure class="zv-shot">
+          <img src="/titlomat/prozor.png" alt="Prozor Titlomata s logotipom lisice i poljem u koje se dovuče .txt fajl." width="604" height="551" loading="lazy">
+          <figcaption>Titlomat 1.0 u Windowsima.</figcaption>
         </figure>
       </section>
 
