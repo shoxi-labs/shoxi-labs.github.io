@@ -1,0 +1,22 @@
+{
+  "name": "New in Soniox",
+  "short_name": "New in Soniox",
+  "start_url": "/en/soniox-news/",
+  "scope": "/en/soniox-news/",
+  "display": "standalone",
+  "lang": "en",
+  "background_color": "#E4F6E9",
+  "theme_color": "#0D1117",
+  "icons": [
+    {
+      "src": "/soniox-novosti/ikona-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/soniox-novosti/ikona-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

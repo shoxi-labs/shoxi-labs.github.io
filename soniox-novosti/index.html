@@ -17,6 +17,8 @@
   <meta property="og:locale" content="hr_HR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/soniox-novosti/ikona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/soniox-novosti/ikona-192.png">
+  <link rel="manifest" href="/soniox-novosti/manifest.webmanifest">
   <link rel="alternate" hreflang="hr" href="https://shoxi-labs.github.io/soniox-novosti/">
   <link rel="alternate" hreflang="en" href="https://shoxi-labs.github.io/en/soniox-news/">
   <link rel="stylesheet" href="/fonts/atkinson.css">
@@ -41,6 +43,12 @@
     .sn-more ul { margin: 0; padding-left: 1.2rem; }
     .sn-more li { margin: 0.35rem 0; }
     .sn-src { margin: 1.75rem 0 0; }
+    .sn-push { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 1.5rem 0 0; }
+    .sn-bell { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.3rem; font: inherit; font-weight: 700; color: var(--graphite); background: var(--signal); border: 2px solid var(--signal); border-radius: 0.6rem; cursor: pointer; }
+    .sn-bell[aria-pressed="true"] { color: var(--signal); background: transparent; }
+    .sn-bell svg { width: 1.3rem; height: 1.3rem; }
+    .sn-push p { margin: 0; color: var(--muted); font-size: 1rem; }
+    .sn-push[hidden] { display: none; }
     @media (min-width: 1000px) {
       .wrap { max-width: calc(68.75rem + 2 * var(--gutter)); }
       .sn-top { grid-template-columns: 1fr 1fr; }
@@ -61,6 +69,10 @@
         <h1>Novo u Sonioxu</h1>
         <p class="lede">Što se promijenilo u aplikacijama Soniox, ukratko i na hrvatskom. Prvo ono što najviše koristi gluhima i nagluhima.</p>
         <p class="sn-note">Ovo nije službena stranica Sonioxa. Novosti prepričava Shoxi Labs, a cijeli popis na engleskom je u <a href="https://app.soniox.com/help-center/changelog">Sonioxovu Changelogu</a>.</p>
+        <div class="sn-push" id="push" hidden>
+          <button class="sn-bell" id="bell" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.500 7 2.500 7h-17S6 15 6 9M10 20a2.200 2.200 0 0 0 4 0"/></svg><span>Uključi obavijesti</span></button>
+          <p id="push-msg" role="status">Javimo vam kad izađe nova objava. Bez e-maila i računa.</p>
+        </div>
       </div>
 
       <section aria-labelledby="prosinac-2026">
@@ -142,8 +154,9 @@
     </main>
   </div>
   <footer class="site-footer">
-    <div class="wrap">© 2026 Shoxi Labs · Posjete se broje bez kolačića (Cloudflare Web Analytics)<br>Soniox je naziv tvrtke Soniox Inc., s kojom Shoxi Labs nije povezan.</div>
+    <div class="wrap">© 2026 Shoxi Labs · Posjete se broje bez kolačića (Cloudflare Web Analytics)<br>Za obavijesti se pamti samo adresa za dostavu koju daje vaš preglednik, bez imena i e-maila. Isključivanjem se briše.<br>Soniox je naziv tvrtke Soniox Inc., s kojom Shoxi Labs nije povezan.</div>
   </footer>
+  <script src="/soniox-novosti/push.js"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
