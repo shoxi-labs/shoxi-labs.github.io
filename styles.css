@@ -560,7 +560,7 @@ ul.tips b { color: var(--paper); }
     column-gap: 2.5rem;
   }
   .has-aside .hero > * { grid-column: 1; }
-  .has-aside .hero > .eyebrow { align-self: end; }
+  .has-aside .hero > .hero-top { align-self: end; }
   .has-aside .hero > .scene { grid-column: 2; grid-row: 1 / -1; margin: 0; }
   .has-aside .split { display: grid; grid-template-columns: 22rem minmax(0, 1fr); column-gap: 2.5rem; align-items: start; margin-top: 1.5rem; }
   .has-aside .split > .scene, .has-aside .split-text > .how-title { margin-top: 0; }
@@ -692,3 +692,6 @@ figure.scene { --graphite: #0D1117; --slate: #161B22; --fog: #C9D1D9; --muted: #
 .to-home a:hover { text-decoration: underline; }
 .to-home svg { width: 1.2rem; height: 1.2rem; }
 .to-home + .hero { padding-top: 0.5rem; }
+
+/* Logo aplikacije u uvodu */
+.app-logo { display: block; width: 96px; height: 96px; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 21px; }
