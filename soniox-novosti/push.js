@@ -1,7 +1,7 @@
 // Obavijesti (Web Push) za stranicu „Novo u Sonioxu” / “New in Soniox”. Bez e-maila, računa i kolačića.
-// Pretplate čuva Cloudflare Worker portala Sluh novosti, na zasebnom popisu (?list=soniox).
+// Pretplate čuva zaseban Cloudflare Worker (repozitorij soniox-info, push/worker.js).
 (() => {
-  const URL_ = "https://sluh-novosti.shoxilabs-dev.workers.dev", LIST = "?list=soniox";
+  const URL_ = "https://novo-u-sonioxu.shoxilabs-dev.workers.dev";
   const box = document.getElementById("push"), btn = document.getElementById("bell"), msg = document.getElementById("push-msg");
   const T = document.documentElement.lang === "hr" ? {
     off: "Uključi obavijesti", on: "Obavijesti uključene", start: "Javimo vam kad izađe nova objava. Bez e-maila i računa.",
@@ -19,7 +19,7 @@
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const can = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   const set = (on) => { btn.setAttribute("aria-pressed", String(on)); btn.querySelector("span").textContent = on ? T.on : T.off; };
-  const post = (path, sub) => fetch(URL_ + path + LIST, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) });
+  const post = (path, sub) => fetch(URL_ + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) });
   const bytes = (b64) => Uint8Array.from(atob((b64 + "====".slice(b64.length % 4 || 4)).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
   msg.textContent = T.start;
@@ -40,8 +40,7 @@
         return;
       }
       if (await Notification.requestPermission() !== "granted") { msg.textContent = T.denied; return; }
-      const k = await (await fetch(URL_ + "/key" + LIST)).json();
-      if (k.list !== "soniox") throw new Error("Worker"); // stari Worker ne poznaje popise
+      const k = await (await fetch(URL_ + "/key")).json();
       const sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(k.key) });
       if (!(await post("/subscribe", sub)).ok) { await sub.unsubscribe(); throw new Error("subscribe"); }
       set(true); msg.textContent = T.yes;

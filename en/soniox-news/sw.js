@@ -7,7 +7,7 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
 self.addEventListener("push", (e) => {
   e.waitUntil(
-    fetch("https://sluh-novosti.shoxilabs-dev.workers.dev/latest?list=soniox", { cache: "no-store" })
+    fetch("https://novo-u-sonioxu.shoxilabs-dev.workers.dev/latest", { cache: "no-store" })
       .then((r) => r.json()).then((m) => (EN ? m.en : m) || BASE).catch(() => BASE)
       .then((m) => self.registration.showNotification(m.title || BASE.title, {
         body: m.body || BASE.body,
