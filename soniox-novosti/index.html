@@ -30,6 +30,12 @@
     .sn-note { color: var(--muted); font-size: 1rem; margin: 1rem 0 0; }
     .hero { padding-bottom: 2.25rem; }
     .hero h1, .hero .lede { max-width: none; }
+    .sn-old { border-top: 1px solid var(--line); margin-top: 2.25rem; }
+    .sn-old summary { padding: 1.1rem 0; color: var(--paper); font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+    .sn-old summary h2 { display: inline; font-size: inherit; margin: 0; }
+    .sn-old summary::marker { color: var(--signal); }
+    .sn-old .sn-src { margin-bottom: 1.25rem; }
+    .sn-old + .sn-old { margin-top: 0; }
     .sn-src { margin: 1.75rem 0 0; }
     .sn-push { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 1.5rem 0 0; }
     .sn-bell { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.3rem; font: inherit; font-weight: 700; color: var(--graphite); background: var(--signal); border: 2px solid var(--signal); border-radius: 0.6rem; cursor: pointer; }
@@ -77,25 +83,25 @@
         <div class="sn-row">
           <h3>Mobitel i računalo</h3>
           <ul class="sn-list">
-            <li>Claude i ChatGPT mogu, ako im dopustite, čitati vaše spremljene tekstove.</li>
-            <li>Podijeljenu poveznicu na tekst možete ugasiti kad želite.</li>
-            <li>Tekst uživo lakše se čita: najnovije riječi, dok ih Soniox još provjerava, mogu biti jačeg kontrasta.
+            <li>Soniox možete povezati s Claudeom ili ChatGPT-jem. Oni tada mogu čitati vaše spremljene tekstove, ali ih ne mogu mijenjati ni brisati.</li>
+            <li>Ako ste nekome poslali poveznicu na svoj tekst, možete je ugasiti. Poveznica tada više ne radi.</li>
+            <li>Tekst uživo lakše se čita. Najnovije riječi, koje Soniox još provjerava, mogu biti jače istaknute.
               <span class="sn-how">Mobitel: dok snimate, ikona gore desno, pa <b>Contrast mode</b> i <b>High contrast</b>.<br>Računalo: <b>Recording settings</b> pokraj gumba za snimanje, pa <b>Contrast mode</b> i <b>High contrast</b>.</span></li>
-            <li>Uz tekst možete sakriti govornike, jezike i vrijeme.</li>
+            <li>Sami birate što piše uz tekst: tko govori, na kojem jeziku i u koje vrijeme.</li>
             <li>Arapski, hebrejski i slični jezici ispravno se prikazuju zdesna nalijevo.</li>
-            <li>Sažetak i druge AI rezultate možete preuzeti zajedno s tekstom.</li>
+            <li>Kad preuzimate tekst, možete dodati i sažetak koji je napravio AI.</li>
           </ul>
         </div>
         <div class="sn-row">
           <h3>Aplikacija za mobitel 3.10</h3>
           <ul class="sn-list">
-            <li>Tipkovnica Soniox radi i kad aplikacija nije pokrenuta.</li>
-            <li>Snimke možete slagati u projekte, isto kao na računalu.</li>
+            <li>Tipkovnica Soniox, kojom tekst unosite govorom, radi i kad aplikacija nije otvorena.</li>
+            <li>Snimke možete razvrstati u projekte, isto kao na računalu.</li>
             <li>Tekst se nastavlja i nakon prekida interneta. Soniox se sam ponovno spoji, a ono što je u međuvremenu rečeno ne gubi se.</li>
-            <li>Pisanje se nastavlja i kad je zaslon zaključan ili kad otvorite drugu aplikaciju. Troši više baterije. <span class="plus-tag">PRO</span>
-              <span class="sn-how"><b>Profile</b>, pa uključite <b>Transcribe in background</b>. Treba plan Pro.</span></li>
-            <li>Snimka se pouzdanije spasi ako se aplikacija zatvori.</li>
-            <li>Jezici koje najčešće birate stoje na vrhu.</li>
+            <li>Soniox i dalje pretvara govor u tekst kad zaključate zaslon ili otvorite drugu aplikaciju. Troši više baterije. <span class="plus-tag">PRO</span>
+              <span class="sn-how"><b>Profile</b>, pa uključite <b>Transcribe in background</b>.</span></li>
+            <li>Ako se aplikacija zatvori usred snimanja, veća je vjerojatnost da snimka ostane sačuvana.</li>
+            <li>Kad birate jezik, na vrhu su oni koje najčešće koristite.</li>
             <li>Na zaslonu može ostati samo prijevod. Izvorni tekst sakrijete, pa za prijevod ima više mjesta.
               <span class="sn-how">U prijevodu na jedan jezik sklopite izvorni tekst. Aplikacija to zapamti.</span></li>
           </ul>
@@ -103,12 +109,12 @@
         <div class="sn-row">
           <h3>Program za računalo 1.7</h3>
           <ul class="sn-list">
-            <li>Tamni izgled, prema sustavu ili po izboru.</li>
+            <li>Program može biti taman ili svijetao. Može i sam pratiti postavku računala.</li>
             <li>Tekst se nastavlja i nakon prekida interneta. Soniox se sam ponovno spoji, a ono što je u međuvremenu rečeno ne gubi se.</li>
-            <li>Za diktiranje više ne morate držati tipku: jedan pritisak pokrene, drugi zaustavi.</li>
-            <li>Jezik govora birate odmah uz gumb za snimanje.</li>
-            <li>Prevoditelj ima i uži, sažeti prikaz.</li>
-            <li>Zvuk snimke možete obrisati, a tekst zadržati.</li>
+            <li>Dok diktirate, ne morate držati tipku. Pritisnete je jednom za početak i još jednom za kraj.</li>
+            <li>Jezik govora birate odmah pokraj gumba za snimanje.</li>
+            <li>Prijevod ima i sažeti prikaz, u kojem je tekst zbijenije složen.</li>
+            <li>Možete obrisati samo zvuk snimke i tako osloboditi mjesto na računalu. Tekst ostaje.</li>
           </ul>
         </div>
         <p class="sn-src"><a href="https://app.soniox.com/help-center/changelog#december-2026">Izvornik na engleskom: December 2026</a></p>
