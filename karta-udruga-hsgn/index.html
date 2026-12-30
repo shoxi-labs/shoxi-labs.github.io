@@ -100,7 +100,6 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 <script>
 // Popis udruga (izvor: https://hsgn.hr/clanice/). Nova udruga = novi redak; promijeniti i broj u uvodu te datum u podnožju.
 // g grad, n naziv, a adresa, lat/lon grada, z županija (oznaka iz NAZ), m e-mail, t telefon, mob mobitel, w web, s strana natpisa (l r t b), gl natpis i na mobitelu.
-// Zagreb nema e-mail: domena adrese na hsgn.hr (sgingz.hr) ne postoji.
 var U=[
 {"id": "bjelovar", "g": "Bjelovar", "n": "Udruga osoba oštećena sluha Bjelovarsko-bilogorske županije", "a": "Tomaša G. Masaryka 8, 43000 Bjelovar", "lat": 45.898, "lon": 16.842, "z": "BB", "m": "uoosbbz@gmail.com", "t": "043/245 906", "mob": "", "w": "http://uoosbbz.hr/", "s": "t", "gl": false},
 {"id": "cakovec", "g": "Čakovec", "n": "Udruga gluhih i nagluhih Međimurske županije - Čakovec", "a": "Ljudevita Gaja 6, 40000 Čakovec", "lat": 46.384, "lon": 16.434, "z": "ME", "m": "gluhi.cakovec@gmail.com", "t": "040/310 095", "mob": "098/636 760", "w": "", "s": "r", "gl": false},
@@ -123,7 +122,7 @@ var U=[
 {"id": "vinkovci", "g": "Vinkovci", "n": "Udruga osoba oštećenog sluha Vukovarsko-srijemske županije i grada Vinkovaca", "a": "Jurja Dalmatinca 6, 32100 Vinkovci", "lat": 45.288, "lon": 18.805, "z": "VS", "m": "uoosvsz@gmail.com", "t": "", "mob": "099/787 3219", "w": "https://uoos-vsz.hr/", "s": "b", "gl": false},
 {"id": "virovitica", "g": "Virovitica", "n": "Udruga gluhih i nagluhih", "a": "Trg bana Josipa Jelačića 9, 33000 Virovitica", "lat": 45.832, "lon": 17.384, "z": "VP", "m": "organizacija.slijepih@vt.t-com.hr", "t": "033/721 190", "mob": "091/572 1682", "w": "", "s": "r", "gl": false},
 {"id": "zadar", "g": "Zadar", "n": "Udruga osoba oštećena sluha Zadar", "a": "Ruđera Boškovića 6, 23000 Zadar", "lat": 44.119, "lon": 15.231, "z": "ZD", "m": "udruga.osoba.ostecenog.sluha@zd.t-com.hr", "t": "023/213 442", "mob": "", "w": "", "s": "l", "gl": true},
-{"id": "zagreb", "g": "Zagreb", "n": "Savez gluhih i nagluhih grada Zagreba", "a": "Kneza Mislava 7, 10000 Zagreb", "lat": 45.813, "lon": 15.977, "z": "GZ", "m": "", "t": "01/4619 116", "mob": "", "w": "https://sginzg.hr/", "s": "t", "gl": true}
+{"id": "zagreb", "g": "Zagreb", "n": "Savez gluhih i nagluhih grada Zagreba", "a": "Kneza Mislava 7, 10000 Zagreb", "lat": 45.813, "lon": 15.977, "z": "GZ", "m": "ured@sgingz.hr", "t": "01/4619 116", "mob": "", "w": "https://sginzg.hr/", "s": "t", "gl": true}
 ], NAZ={"DN": "Dubrovačko-neretvanska", "SB": "Šibensko-kninska", "SD": "Splitsko-dalmatinska", "ZD": "Zadarska", "KZ": "Krapinsko-zagorska", "KA": "Karlovačka", "LS": "Ličko-senjska", "PG": "Primorsko-goranska", "SM": "Sisačko-moslavačka", "ZG": "Zagrebačka", "GZ": "Grad Zagreb", "IS": "Istarska", "BP": "Brodsko-posavska", "OB": "Osječko-baranjska", "PS": "Požeško-slavonska", "VS": "Vukovarsko-srijemska", "VP": "Virovitičko-podravska", "BB": "Bjelovarsko-bilogorska", "KK": "Koprivničko-križevačka", "ME": "Međimurska", "VA": "Varaždinska"}, sel=null, zsel=null, ja=null;
 var $=function(i){return document.getElementById(i)}, K=$('kart'), Q=$('q'), L=$('pop'), P=$('por');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
