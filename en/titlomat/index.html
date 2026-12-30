@@ -27,7 +27,9 @@
     .zv-get { display: inline-block; margin: 1.75rem 0 0.5rem; padding: 0.75rem 1.5rem; border-radius: 0.6rem; background: var(--signal); color: var(--graphite); font-weight: 700; text-decoration: none; }
     .zv-get:hover { background: var(--paper); color: var(--graphite); }
     .zv-note { color: var(--muted); font-size: 1rem; margin: 0; }
-    .zv-more { margin: 0 0 0.6rem; }
+    .zv-ways { list-style: none; margin: 1.6rem 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; }
+    .zv-ways .zv-get { margin-top: 0; }
+    .zv-ways p { margin: 0; }
     .zv-shot { margin: 1.5rem 0 0; }
     .zv-shot img { display: block; width: 100%; max-width: 606px; height: auto; }
     .zv-online img { border: 1px solid var(--line); border-radius: 10px; }
@@ -78,7 +80,7 @@
       <div class="hero">
         <div>
         <img class="zv-logo" src="/titlomat/logo.png" alt="" width="96" height="96">
-        <p class="eyebrow">Shoxi Labs · Online and Windows</p>
+        <p class="eyebrow">Shoxi Labs · Online and Windows program</p>
         <h1>Titlomat</h1>
         <p class="lede">Drop a .txt you downloaded from Soniox, and Titlomat turns it into subtitles for your video, in the original language or translated.</p>
         <p>Ideal for deaf and hard of hearing people, and for anyone who wants to watch a video with subtitles in their own language when none exist.</p>
@@ -88,9 +90,11 @@
           <li>No account</li>
           <li>Your text stays on your device</li>
         </ul>
-        <a class="zv-get" href="/en/titlomat/online/">Open online</a>
-        <p class="zv-more"><a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Download for Windows</a></p>
-        <p class="zv-note">The online version runs in your browser, on a computer or phone, with nothing to install. You also need <a href="https://soniox.com/soniox-app">Soniox</a>, an app that turns speech into text and translates it, with your own account.</p>
+        <ul class="zv-ways">
+          <li><a class="zv-get" href="/en/titlomat/online/">Open online</a><p class="zv-note">Runs in your browser, on a computer or phone. Nothing to install.</p></li>
+          <li><a class="zv-get" href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Download for Windows</a><p class="zv-note">A program you install on a Windows computer. Also works without internet.</p></li>
+        </ul>
+        <p class="zv-note">The subtitles are the same either way. You also need <a href="https://soniox.com/soniox-app">Soniox</a>, an app that turns speech into text and translates it, with your own account.</p>
         </div>
         <figure class="scene" id="zv">
           <svg viewBox="0 0 360 400" role="img" aria-labelledby="zvDesc">
