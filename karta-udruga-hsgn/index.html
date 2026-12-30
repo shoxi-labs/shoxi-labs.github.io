@@ -59,6 +59,10 @@ button { font:inherit; color:inherit; cursor:pointer; }
 .pop button:hover { background:var(--chip); } .pop button[aria-pressed="true"] { background:var(--chip); box-shadow:inset 4px 0 0 var(--accent); }
 .pop button:focus-visible { outline-offset:-3px; }
 .pop .t { flex:1; min-width:0; line-height:1.3; } .pop small { display:block; color:var(--muted); font-size:.86rem; } .pop .km { color:var(--muted); font-size:.9rem; white-space:nowrap; } .pop .st { color:var(--accent); }
+.savez { margin-top:.8rem; padding:.7rem 1rem; border:1px solid var(--line); border-radius:12px; background:var(--chip); font-size:.95rem; line-height:1.4; }
+.savez p { margin:0; } .savez .ime { margin-top:.35rem; } .savez .vez { display:flex; flex-wrap:wrap; gap:0 1.4rem; } .savez .vez a { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+.tema { margin-left:auto; width:44px; height:44px; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--chip); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; }
+.tema svg { width:22px; height:22px; }
 .igra { display:flex; align-items:center; gap:.9rem; margin-top:1.2rem; padding:.6rem; border:1px solid var(--line); border-radius:12px; background:var(--chip); color:var(--fg); text-decoration:none; font-size:.92rem; line-height:1.4; }
 .igra img { flex:none; width:7rem; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:8px; } .igra b { color:var(--accent); }
 footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
@@ -67,7 +71,7 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 @media (min-width:1000px) { .grid { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:start; } .map { position:sticky; top:1rem; } }
 @media (prefers-reduced-motion:reduce) { .z { transition:none; } }
 </style></head><body><div class="wrap">
-<nav class="nav" aria-label="Povratak"><a class="back" href="/">← Naslovnica</a> <a class="back" href="/sluh-novosti/">Sluh novosti</a></nav>
+<nav class="nav" aria-label="Povratak"><a class="back" href="/">← Naslovnica</a> <a class="back" href="/sluh-novosti/">Sluh novosti</a><button class="tema" id="tema" type="button"></button></nav>
 <h1>Karta udruga HSGN-a</h1>
 <p class="lead">22 udruge članice Hrvatskog saveza gluhih i nagluhih. Dodirnite svoju županiju ili upišite grad.</p>
 <div class="grid">
@@ -81,6 +85,11 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 <div class="alat"><input id="q" type="search" placeholder="Grad ili županija" aria-label="Traži grad ili županiju" autocomplete="off">
 <button class="gumb" id="geo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Najbliža meni</button></div>
 <p class="poruka" id="por" role="status" hidden></p>
+<section class="savez" id="savez" aria-label="Hrvatski savez gluhih i nagluhih">
+<p><b>Ne znate kojoj se udruzi javiti?</b> Pišite Savezu:</p>
+<p class="ime"><b>Hrvatski savez gluhih i nagluhih (HSGN)</b><br>Palmotićeva 4, 10000 Zagreb</p>
+<p class="vez"><a href="mailto:info@hsgn.hr">info@hsgn.hr</a> <a href="https://hsgn.hr/" target="_blank" rel="noopener">hsgn.hr</a></p>
+</section>
 <ul class="pop" id="pop" style="margin-top:.8rem"></ul>
 </div></div>
 <div class="dno"><a class="igra" href="/igra-znakova/"><img src="/igra-znakova.jpg" alt="" width="1280" height="640" loading="lazy"><span><b>Igra znakova →</b><br>Za zabavu: iste udruge kao 3D uvod u stilu fantastičnih serija. Nije službeni sadržaj HSGN-a.</span></a></div>
@@ -128,6 +137,7 @@ function lista(){
   if(ja)v.sort(function(a,b){return km(ja,a)-km(ja,b)});
   L.innerHTML=v.map(function(u){return '<li><button type="button" data-u="'+u.id+'" aria-pressed="'+(u===sel)+'"><span class="t"><b>'+esc(u.g)+'</b><small>'+esc(zn(u.z))+'</small></span>'+(ja?'<span class="km">oko '+Math.round(km(ja,u))+' km</span>':'')+'<span class="st" aria-hidden="true">›</span></button></li>'}).join('');
   L.hidden=!v.length;
+  $('savez').hidden=!!f&&v.length>0;
   document.querySelectorAll('.d').forEach(function(d){var u=byId(d.dataset.u);d.classList.toggle('sel',u===sel);d.classList.toggle('van',v.indexOf(u)<0&&u!==sel)});
   document.querySelectorAll('.z').forEach(function(z){z.classList.toggle('sel',z.dataset.z===(sel?sel.z:zsel))});
   if(f&&!v.length)rec('Nema udruge za „'+Q.value.trim()+'”. Pokušajte s većim gradom ili županijom.');
@@ -156,6 +166,12 @@ $('geo').addEventListener('click',function(){geoP='1';if(!navigator.geolocation)
   function(){rec('Lokacija nije dopuštena ili dostupna. Upišite grad ili dodirnite županiju.')},{timeout:10000,maximumAge:600000})});
 $('dots').innerHTML=U.map(function(u){var T={r:[8,3.5,'start'],l:[-8,3.5,'end'],t:[0,-9,'middle'],b:[0,16,'middle']}[u.s],x=(u.lon-13.3)*Math.cos(44.5*Math.PI/180)*100,y=(46.65-u.lat)*100;
   return '<g class="d'+(u.gl?' gl':'')+'" data-u="'+u.id+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')"><circle class="hit" r="11"/><circle class="c" r="4.5"/><text x="'+T[0]+'" y="'+T[1]+'" text-anchor="'+T[2]+'">'+esc(u.g)+'</text></g>'}).join('');
+(function(){var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),b=$('tema'),
+  dark=function(){return (r.dataset.theme||(m.matches?'dark':'light'))==='dark'},
+  crtaj=function(){var d=dark();b.title=d?'Svijetli način':'Tamni način';b.setAttribute('aria-label',b.title);
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(d?'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>')+'</svg>'};
+  b.addEventListener('click',function(){r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}crtaj()});
+  m.addEventListener('change',crtaj);crtaj()})();
 $('god').textContent=new Date().getFullYear();
 lista();var h=location.hash.match(/^#u-(.+)/);if(h&&byId(h[1]))odaberi(byId(h[1]));
 </script></body></html>
