@@ -70,6 +70,7 @@ footer { margin-top:2rem; color:var(--muted); font-size:.92rem; }
 @media (min-width:700px) { .dno { display:none; } }
 @media (min-width:1000px) { .grid { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:start; } .map { position:sticky; top:1rem; } }
 @media (prefers-reduced-motion:reduce) { .z { transition:none; } }
+html{scrollbar-gutter:stable} /* mjesto za traku za pomicanje je uvijek tu, pa se sadržaj ne pomiče kad je popis kratak */
 </style></head><body><div class="wrap">
 <nav class="nav" aria-label="Povratak"><a class="back" href="/">← Naslovnica</a> <a class="back" href="/sluh-novosti/">Sluh novosti</a><button class="tema" id="tema" type="button"></button></nav>
 <h1>Karta udruga HSGN-a</h1>
@@ -146,12 +147,13 @@ var geoP='';
 function rec(t,sve){P.hidden=!t;P.textContent=t;if(sve){var b=document.createElement('button');b.type='button';b.textContent='Prikaži sve';b.style.cssText='margin-left:.5rem;border:0;background:none;color:var(--accent);text-decoration:underline;min-height:44px';b.onclick=zatvori;P.appendChild(b)}}
 function byId(i){return U.filter(function(u){return u.id===i})[0]}
 function dodj(){var r=K.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)K.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<1000?'nearest':'start'})}
-function zatvori(){sel=null;zsel=null;K.hidden=true;lista()}
+function bezOznake(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function zatvori(){bezOznake();sel=null;zsel=null;K.hidden=true;lista()}
 function glava(n,z){return '<div class="gl-r"><div><h2>'+esc(n)+'</h2><span class="zz">'+esc(z)+'</span></div><button class="x" type="button" aria-label="Zatvori" onclick="zatvori()">✕</button></div>'}
 function odaberi(u,ost){sel=u;zsel=ost?zsel:null;
   K.innerHTML=glava(u.g,zn(u.z))+'<p><b>'+esc(u.n)+'</b><br>'+esc(u.a)+'</p><div class="gumbi">'+(u.m?'<a class="gumb pun" href="mailto:'+esc(u.m)+'">'+I.mail+'Pošalji e-mail</a>':'')+'<a class="gumb" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(u.a)+'">'+I.put+'Kako doći</a>'+(u.w?'<a class="gumb" target="_blank" rel="noopener" href="'+esc(u.w)+'">'+I.web+'Web</a>':'')+'</div><dl class="kon">'+(u.m?'<dt>E-mail</dt><dd>'+esc(u.m)+'</dd>':'')+(u.mob?'<dt>Mobitel</dt><dd>'+tel(u.mob)+'</dd>':'')+(u.t?'<dt>Telefon</dt><dd>'+tel(u.t)+'</dd>':'')+'</dl>';
   K.hidden=false;lista();try{history.replaceState(null,'','#u-'+u.id)}catch(e){}dodj()}
-function zup(z){var v=U.filter(function(u){return u.z===z});Q.value='';if(v.length===1)return odaberi(v[0]);
+function zup(z){var v=U.filter(function(u){return u.z===z});Q.value='';if(v.length===1)return odaberi(v[0]);bezOznake();
   sel=null;zsel=v.length?z:null;
   if(v.length){K.innerHTML=glava(zn(z),v.length+' udruge')+'<div class="gumbi">'+v.map(function(u){return '<button class="gumb" type="button" data-u="'+u.id+'">'+esc(u.g)+'</button>'}).join('')+'</div>'}
   else{var c=SRED[z],n=U.slice().sort(function(a,b){return km(c,a)-km(c,b)}).slice(0,2);
