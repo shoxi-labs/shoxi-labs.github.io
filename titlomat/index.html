@@ -27,7 +27,9 @@
     .zv-get { display: inline-block; margin: 1.75rem 0 0.5rem; padding: 0.75rem 1.5rem; border-radius: 0.6rem; background: var(--signal); color: var(--graphite); font-weight: 700; text-decoration: none; }
     .zv-get:hover { background: var(--paper); color: var(--graphite); }
     .zv-note { color: var(--muted); font-size: 1rem; margin: 0; }
-    .zv-more { margin: 0 0 0.6rem; }
+    .zv-ways { list-style: none; margin: 1.6rem 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; }
+    .zv-ways .zv-get { margin-top: 0; }
+    .zv-ways p { margin: 0; }
     .zv-shot { margin: 1.5rem 0 0; }
     .zv-shot img { display: block; width: 100%; max-width: 606px; height: auto; }
     .zv-online img { border: 1px solid var(--line); border-radius: 10px; }
@@ -78,7 +80,7 @@
       <div class="hero">
         <div>
         <img class="zv-logo" src="/titlomat/logo.png" alt="" width="96" height="96">
-        <p class="eyebrow">Shoxi Labs · Online i Windows</p>
+        <p class="eyebrow">Shoxi Labs · Online i program za Windows</p>
         <h1>Titlomat</h1>
         <p class="lede">Dovučete .txt koji ste preuzeli iz Sonioxa, a Titlomat od njega napravi titlove za vaš video, na izvornom jeziku ili u prijevodu.</p>
         <p>Idealno za gluhe i nagluhe osobe te za sve koji žele gledati video s titlovima na svom jeziku, a gotovih titlova nema.</p>
@@ -88,9 +90,11 @@
           <li>Bez prijave</li>
           <li>Tekst ostaje na vašem uređaju</li>
         </ul>
-        <a class="zv-get" href="/titlomat/online/">Otvorite online</a>
-        <p class="zv-more"><a href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Preuzmite za Windows</a></p>
-        <p class="zv-note">Online radi u pregledniku, na računalu i mobitelu, bez instalacije. Treba vam i <a href="https://soniox.com/soniox-app">Soniox</a>, program koji govor pretvara u tekst i prevodi ga, s vlastitim računom.</p>
+        <ul class="zv-ways">
+          <li><a class="zv-get" href="/titlomat/online/">Otvorite online</a><p class="zv-note">Radi u pregledniku, na računalu i mobitelu. Ništa ne instalirate.</p></li>
+          <li><a class="zv-get" href="https://github.com/shoxi-labs/titlomat/releases/latest/download/Titlomat-Setup.exe">Preuzmite za Windows</a><p class="zv-note">Program koji instalirate na računalo s Windowsima. Radi i bez interneta.</p></li>
+        </ul>
+        <p class="zv-note">Titlovi su u oba slučaja isti. Treba vam i <a href="https://soniox.com/soniox-app">Soniox</a>, program koji govor pretvara u tekst i prevodi ga, s vlastitim računom.</p>
         </div>
         <figure class="scene" id="zv">
           <svg viewBox="0 0 360 400" role="img" aria-labelledby="zvDesc">
