@@ -1,4 +1,4 @@
-verzija=0.8
+verzija=1.0
 link=https://shoxi-labs.github.io/zvukolov/
 poruka=
 poruka_en=
