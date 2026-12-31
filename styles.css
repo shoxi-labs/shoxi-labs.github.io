@@ -252,6 +252,7 @@ ol.roadmap li.goal .rm-tag { background: var(--paper); color: var(--graphite); b
   color: var(--muted);
   font-size: 0.95rem;
 }
+.site-footer .coffee { margin: 0 0 0.5rem; }
 
 /* App page (TipkoFlip) */
 .eyebrow {
