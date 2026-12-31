@@ -29,3 +29,8 @@
     nav.append(b);
   });
 })();
+
+// Godina na dnu stranice (<span data-year>) uvijek je tekuća.
+addEventListener("DOMContentLoaded", () => {
+  for (const e of document.querySelectorAll("[data-year]")) e.textContent = new Date().getFullYear();
+});
