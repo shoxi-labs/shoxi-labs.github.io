@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titlokaz – your subtitles on YouTube · Shoxi Labs</title>
+  <meta name="description" content="A free extension for Chrome and Brave that shows your own .srt subtitles over YouTube videos. Your subtitles stay on your computer.">
+  <link rel="canonical" href="https://shoxi-labs.github.io/en/titlokaz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shoxi Labs">
+  <meta property="og:title" content="Titlokaz – your subtitles on YouTube">
+  <meta property="og:description" content="A free extension for Chrome and Brave that shows your own .srt subtitles over YouTube videos. Your subtitles stay on your computer.">
+  <meta property="og:url" content="https://shoxi-labs.github.io/en/titlokaz/">
+  <meta property="og:image" content="https://shoxi-labs.github.io/titlokaz/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/titlokaz/logo.png" type="image/png">
+  <link rel="alternate" hreflang="hr" href="https://shoxi-labs.github.io/titlokaz/">
+  <link rel="alternate" hreflang="en" href="https://shoxi-labs.github.io/en/titlokaz/">
+  <link rel="stylesheet" href="/fonts/atkinson.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js"></script>
+  <style>
+    .tk-logo { display: block; width: 96px; height: 96px; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 21px; }
+    .tk-get { display: inline-block; margin: 1.6rem 0 0.5rem; padding: 0.75rem 1.5rem; border-radius: 0.6rem; background: var(--signal); color: var(--graphite); font-weight: 700; text-decoration: none; }
+    .tk-get:hover { background: var(--paper); color: var(--graphite); }
+    .tk-soon { display: inline-block; margin: 1.6rem 0 0.5rem; padding: 0.7rem 1.4rem; border: 2px solid var(--signal); border-radius: 0.6rem; font-weight: 700; }
+    .tk-note { color: var(--muted); font-size: 1rem; margin: 0; }
+    figure.tk { margin: 2rem 0 0; }
+    figure.tk img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    figure.tk.uska img { max-width: 320px; border-radius: 16px; }
+    main > figure.tk, header + figure.tk, figure.tk { margin-bottom: 2rem; }
+    #postavke { margin-top: 2.25rem; }
+    figure.tk figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
+    @media (min-width: 1000px) {
+      .wrap { max-width: calc(68.75rem + 2 * var(--gutter)); }
+      .tk-two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0 4rem; align-items: start; }
+      .tk-two figure.tk { margin: 0; }
+      .faq, ul.tips { max-width: none; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; align-items: start; }
+      ul.tips { display: grid; column-gap: 4rem; }
+      .tk-two ul.tips { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="/en/"><img class="brand-mark" src="/fox.png" alt="" width="34" height="34"> Shoxi Labs</a>
+      <nav class="lang" aria-label="Language">
+        <a href="/titlokaz/" lang="hr">HR</a> / <a href="/en/titlokaz/" aria-current="true">EN</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="to-home"><a href="/en/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Home</a></p>
+      <div>
+        <img class="tk-logo" src="/titlokaz/logo.png" alt="" width="96" height="96">
+        <p class="eyebrow">Shoxi Labs · Extension for Chrome and Brave</p>
+        <h1>Titlokaz</h1>
+        <p class="lede">Shows your own subtitles over YouTube videos.</p>
+        <p>For anyone who has their own subtitles when a video has none or poor ones. The interface is in Croatian and English.</p>
+        <ul class="facts">
+          <li>Free</li>
+          <li>No ads</li>
+          <li>No account</li>
+          <li>Your subtitles stay on your computer</li>
+        </ul>
+        <p class="tk-soon">Coming soon to the Chrome Web Store</p>
+        <p class="tk-note">It will work on a computer, not on a phone.</p>
+      </div>
+      <figure class="tk">
+        <img src="/titlokaz/popis-en.png" alt="A drawn video with subtitles, and next to it a list of all subtitles with times and a search field." width="1800" height="735">
+        <figcaption>Subtitles over the video and the subtitle list beside it.</figcaption>
+      </figure>
+
+      <section class="tk-two" aria-labelledby="kako">
+        <div>
+          <h2 id="kako">How to use it</h2>
+          <p>You need subtitles in an .srt file. Don’t have any? <a href="/en/titlomat/">Titlomat</a> makes them from text downloaded from Soniox.</p>
+          <ol class="how">
+          <li>Open a video on YouTube.</li>
+          <li>Click the green Titlokaz icon and choose your .srt, or drop it on the video.</li>
+          <li>Watch. When you open the same video again, the subtitles appear by themselves.</li>
+          </ol>
+          <h2 id="postavke">What you can adjust</h2>
+          <ul class="tips">
+          <li><strong>Size and colours</strong> of the text and background.</li>
+          <li><strong>Position</strong>: bottom or top, if the subtitles cover something.</li>
+          <li><strong>Timing</strong>, if the subtitles run ahead of or behind the speech.</li>
+          <li><strong>Subtitle list</strong> beside the video: search for a word and click a line, and the video jumps there.</li>
+          <li><strong>Language</strong> of the extension: Croatian or English.</li>
+          </ul>
+        </div>
+        <figure class="tk uska">
+          <img src="/titlokaz/postavke-en.png" alt="The Titlokaz panel with settings: size, text colour, background, position, timing and subtitle list." width="480" height="942" loading="lazy">
+          <figcaption>The green icon opens the settings, in full screen too.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="privatnost">
+        <h2 id="privatnost">Privacy</h2>
+        <ul class="tips">
+          <li>Subtitles and settings are saved only in your browser. Titlokaz does not send them anywhere.</li>
+          <li>Titlokaz does not collect data about you or the videos you watch.</li>
+          <li>It works only on youtube.com and cannot see other sites.</li>
+          <li>It does not download videos or share subtitles with others.</li>
+          <li>Subtitles are kept for up to 60 videos; the oldest are deleted automatically. “Remove subtitles” deletes them at once, and removing the extension deletes everything.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="pitanja">
+        <h2 id="pitanja">Questions</h2>
+        <div class="faq">
+          <details><summary>Does it work on other sites, such as Netflix?</summary><div class="faq-a"><p>No, only on YouTube for now.</p></div></details>
+          <details><summary>Does it work on a phone?</summary><div class="faq-a"><p>No. Titlokaz works in a browser on a computer.</p></div></details>
+          <details><summary>Which files does it accept?</summary><div class="faq-a"><p>.srt and .vtt subtitles.</p></div></details>
+          <details><summary>Can other people see my subtitles?</summary><div class="faq-a"><p>No. They are visible only in your browser.</p></div></details>
+          <details><summary>Why can’t I see YouTube’s own subtitles?</summary><div class="faq-a"><p>While yours are on, YouTube’s are hidden so they don’t overlap. Turn Titlokaz off with the switch in the panel and they will be back.</p></div></details>
+          <details><summary>What if the subtitles don’t appear?</summary><div class="faq-a"><p>Refresh the page (F5). If that doesn’t help, YouTube may have changed. Write to shoxilabs.dev@gmail.com and add a screenshot if you like.</p></div></details>
+          <details><summary>May I make subtitles for other people’s videos?</summary><div class="faq-a"><p>Only use content you have the right or permission to use. Don’t share subtitles for other people’s videos without the rights holder’s permission.</p></div></details>
+        </div>
+      </section>
+
+      <section aria-labelledby="napomene">
+        <h2 id="napomene">Notes</h2>
+        <p>Titlokaz is not an official product of YouTube, Google or Soniox. Shoxi Labs is not affiliated with these companies. Use it at your own risk.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">© <span data-year>2027</span> Shoxi Labs · <a href="mailto:shoxilabs.dev@gmail.com?subject=Titlokaz">shoxilabs.dev@gmail.com</a> · Visits are counted without cookies (Cloudflare Web Analytics)</div>
+  </footer>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
