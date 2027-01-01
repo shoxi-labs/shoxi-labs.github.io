@@ -692,7 +692,9 @@ figure.scene { --graphite: #0D1117; --slate: #161B22; --fog: #C9D1D9; --muted: #
 /* TipkoFlip: video s uputama u uvodu (video.js) */
 figure.video { margin: 2rem 0 0; }
 .video-open { display: block; border-radius: 18px; overflow: hidden; background: #103E5E; box-shadow: 0 0 0 1px var(--line); text-decoration: none; }
-.video-cover, .video-cover svg { display: block; width: 100%; }
+.video-cover { position: relative; }
+.video-cover, .video-cover svg, .video-cover img { display: block; width: 100%; height: auto; }
+.video-cover img + svg { position: absolute; inset: 0; height: 100%; }
 .video-cover circle { transform-box: fill-box; transform-origin: center; transition: transform .2s; }
 .video-open:hover .video-cover circle { transform: scale(1.08); }
 .video-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.15rem 1rem; padding: 0.9rem 1.25rem; background: #0B2D45; color: #C9D1D9; }
