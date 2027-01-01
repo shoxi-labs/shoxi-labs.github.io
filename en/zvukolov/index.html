@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zvukolov – from video to text · Shoxi Labs</title>
-  <meta name="description" content="A free Windows program: drop a video, and Zvukolov extracts the sound and uploads it to Soniox, where you read the full text or a translation.">
+  <title>Zvukolov – in preparation · Shoxi Labs</title>
+  <meta name="description" content="In preparation. This page is not open yet. Soon you will be able to read all about the tool here and try it.">
   <link rel="canonical" href="https://shoxi-labs.github.io/en/zvukolov/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shoxi Labs">
-  <meta property="og:title" content="Zvukolov – from video to text">
-  <meta property="og:description" content="A free Windows program: drop a video, and Zvukolov extracts the sound and uploads it to Soniox, where you read the full text or a translation.">
+  <meta property="og:title" content="Zvukolov – in preparation">
+  <meta property="og:description" content="In preparation. This page is not open yet. Soon you will be able to read all about the tool here and try it.">
   <meta property="og:url" content="https://shoxi-labs.github.io/en/zvukolov/">
   <meta property="og:image" content="https://shoxi-labs.github.io/zvukolov/og.png">
   <meta property="og:image:width" content="1200">
@@ -22,44 +22,6 @@
   <link rel="stylesheet" href="/fonts/atkinson.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/theme.js"></script>
-  <style>
-    .zv-logo { display: block; width: 96px; height: 96px; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 21px; }
-    .zv-get { display: inline-block; margin: 1.75rem 0 0.5rem; padding: 0.75rem 1.5rem; border-radius: 0.6rem; background: var(--signal); color: var(--graphite); font-weight: 700; text-decoration: none; }
-    .zv-get:hover { background: var(--paper); color: var(--graphite); }
-    .zv-note { color: var(--muted); font-size: 1rem; margin: 0; }
-    .zv-shot { margin: 1.5rem 0 0; }
-    .zv-shot img { display: block; width: 100%; max-width: 606px; height: auto; }
-    .zv-warn { display: block; width: 100%; max-width: 606px; height: auto; font-family: inherit; }
-    .zv-shot figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
-    /* Ista širina kao početna stranica; tekst i slika stoje jedno pokraj drugoga */
-    @media (min-width: 1000px) {
-      .wrap { max-width: calc(68.75rem + 2 * var(--gutter)); }
-      .hero, .zv-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 4rem; align-items: center; }
-      .hero { grid-template-columns: minmax(0, 1fr) 26rem; }
-      .hero figure.scene, .zv-two .zv-shot { margin: 0; }
-      .zv-two { align-items: start; }
-      .faq, ul.tips { max-width: none; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; align-items: start; }
-      ul.tips { display: grid; column-gap: 4rem; }
-    }
-    /* Animacija: bez skripte ili uz smanjeno kretanje ostaje završna slika */
-    #zv text { font-family: inherit; }
-    #zv .vid, #zv .mp3, #zv .bars { opacity: 0; }
-    #zv.playing .fox, #zv.playing .drop, #zv.playing .way, #zv.playing .ln { transition: opacity .4s, stroke .3s; }
-    #zv.playing .ln { opacity: 0; }
-    #zv.playing .way { opacity: .25; }
-    #zv.s1 .vid { opacity: 1; animation: zvDrag 2s cubic-bezier(.4, 0, .2, 1) both; }
-    #zv.s1 .fox { opacity: .25; }
-    #zv.s1 .drop { stroke: #3FB950; }
-    #zv.s2 .bars { opacity: 1; }
-    #zv.s2 .b { transform-box: fill-box; transform-origin: center; animation: zvWave .7s ease-in-out calc(var(--i) * -.13s) infinite alternate; }
-    #zv.s3 .mp3 { animation: zvSend 1.8s cubic-bezier(.5, 0, .3, 1) both; }
-    #zv.s3 .way { opacity: 1; }
-    #zv.s4 .ln { opacity: 1; transition: opacity .5s calc(var(--i) * .45s); }
-    #zv.paused * { animation-play-state: paused !important; }
-    @keyframes zvDrag { 0% { transform: translate(-150px, 60px); opacity: 0; } 15% { opacity: 1; } 75% { transform: none; opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
-    @keyframes zvWave { from { transform: scaleY(.35); } to { transform: scaleY(1.15); } }
-    @keyframes zvSend { 0% { transform: none; opacity: 0; } 20% { opacity: 1; } 80% { transform: translateY(150px); opacity: 1; } 100% { transform: translateY(165px); opacity: 0; } }
-  </style>
 </head>
 <body>
   <div class="wrap">
@@ -73,139 +35,17 @@
     <main>
       <p class="to-home"><a href="/en/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Home</a></p>
       <div class="hero">
-        <div>
-        <img class="zv-logo" src="/zvukolov/logo.png" alt="" width="96" height="96">
-        <p class="eyebrow">Shoxi Labs · Windows program</p>
+        <img class="app-logo" src="/zvukolov/logo.png" alt="" width="96" height="96">
+        <p class="eyebrow">In preparation</p>
         <h1>Zvukolov</h1>
-        <p class="lede">Zvukolov is a program you install on a Windows computer. Drop a video, and it extracts its sound and uploads it to the Soniox app. There you read the full text of the video, in the original language or translated.</p>
-        <p>Ideal for anyone who often works with videos and audio recordings in Soniox. It takes fewer steps: no need to extract the sound yourself or upload files one by one.</p>
-        <ul class="facts">
-          <li>Free</li>
-          <li>No ads</li>
-          <li>No Zvukolov account</li>
-          <li>For Windows 10 and 11</li>
-        </ul>
-        <a class="zv-get" href="https://github.com/shoxi-labs/zvukolov/releases/latest/download/Zvukolov-Setup.exe">Download for Windows</a>
-        <p class="zv-note">Installer, about 54 MB. Zvukolov does not run on phones, on a Mac or in a browser.<br>You also need <a href="https://soniox.com/soniox-app">Soniox desktop</a>, an app that turns speech into text and translates it, with your own account.<br>Prefer not to install? <a href="https://github.com/shoxi-labs/zvukolov/releases/latest/download/Zvukolov.zip">Download the ZIP</a> (72 MB) and extract all of it.</p>
-        </div>
-        <figure class="scene" id="zv">
-          <svg viewBox="0 0 360 400" role="img" aria-labelledby="zvDesc">
-            <desc id="zvDesc">A video is dropped on the Zvukolov window, it becomes an MP3, and the text appears in Soniox.</desc>
-            <rect x="84" y="22" width="192" height="150" rx="14" fill="#161B22" stroke="#484F58" stroke-width="2"/>
-            <text x="100" y="42" fill="#C9D1D9" font-size="12" font-weight="700">Zvukolov</text>
-            <circle cx="260" cy="38" r="4" fill="#484F58"/>
-            <rect class="drop" x="98" y="54" width="164" height="104" rx="10" fill="#2A2C33" stroke="#5A5F6B" stroke-width="2"/>
-            <svg class="fox" x="154" y="62" width="52" height="52" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0D1117"/><path d="M222 163 L104 105 L148 206 L111 288 L256 417 L401 288 L364 206 L408 105 L290 163" fill="none" stroke="#3FB950" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 253V279" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M223 233V299" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M256 210V322" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M289 233V299" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M322 253V279" stroke="#fff" stroke-width="17" stroke-linecap="round"/></svg>
-            <g class="bars"><rect class="b" style="--i:0" x="127" y="131.0" width="5" height="10" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:1" x="137" y="127.0" width="5" height="18" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:2" x="147" y="122.0" width="5" height="28" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:3" x="157" y="128.0" width="5" height="16" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:4" x="167" y="119.0" width="5" height="34" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:5" x="177" y="124.0" width="5" height="24" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:6" x="187" y="119.0" width="5" height="34" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:7" x="197" y="128.0" width="5" height="16" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:8" x="207" y="122.0" width="5" height="28" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:9" x="217" y="127.0" width="5" height="18" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:10" x="227" y="131.0" width="5" height="10" rx="2.5" fill="#F0F6FC"/></g>
-            <path class="way" d="M180 182V214M172 206L180 215L188 206" fill="none" stroke="#3FB950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="40" y="226" width="280" height="152" rx="14" fill="#1C1D20" stroke="#484F58" stroke-width="2"/>
-            <text x="180" y="248" fill="#F0F6FC" font-size="13" font-weight="700" text-anchor="middle">Soniox</text>
-            <text class="ln" style="--i:0" x="62" y="272" fill="#7BD85A" font-size="11" font-weight="700">Speaker 1</text><text class="ln" style="--i:1" x="62" y="291" fill="#F0F6FC" font-size="14">Hello and welcome!</text><text class="ln" style="--i:2" x="62" y="310" fill="#F0F6FC" font-size="14">Today we are baking bread.</text><text class="ln" style="--i:3" x="62" y="334" fill="#5AA9FF" font-size="11" font-weight="700">Speaker 2</text><text class="ln" style="--i:4" x="62" y="353" fill="#F0F6FC" font-size="14">What do we need?</text>
-            <g class="mp3"><rect x="150" y="122" width="60" height="28" rx="8" fill="#3FB950"/><text x="180" y="141" fill="#0D1117" font-size="13" font-weight="800" text-anchor="middle">MP3</text></g>
-            <g class="vid"><rect x="146" y="76" width="68" height="52" rx="8" fill="#1B6FA8" stroke="#F0F6FC" stroke-width="2"/><path d="M172 90L190 102L172 114Z" fill="#FFFFFF"/><path d="M206 120l0 20 5-5 4 9 4-2-4-9 7 0z" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.2"/></g>
-          </svg>
-          <div class="scene-foot">
-            <ol class="steps" id="zvSteps"><li><span>You drop a video on Zvukolov.</span></li><li><span>Zvukolov extracts the sound.</span></li><li><span>The MP3 is uploaded to Soniox for you.</span></li><li><span>You read the full text.</span></li></ol>
-            <button class="pause" id="zvPause" type="button" aria-pressed="false" data-pause="Pause animation" data-play="Play animation" hidden>Pause animation</button>
-          </div>
-        </figure>
+        <p class="lede">This page is not open yet. Soon you will be able to read all about the tool here and try it.</p>
       </div>
-
-      <section class="zv-two" aria-labelledby="kako">
-        <div>
-          <h2 id="kako">How to use it</h2>
-          <ol class="how">
-            <li>Run the downloaded <strong>Zvukolov-Setup.exe</strong> and click “Install”. If Windows shows a warning, <a href="#upozorenje">here is what to do</a>.</li>
-            <li>Open <a href="https://soniox.com/soniox-app">Soniox desktop</a> and sign in.</li>
-            <li>Start Zvukolov (the fox icon) and choose Translator (translation) or Smart Scribe (transcript). For a translation, choose the language too.</li>
-            <li>Drop one or more videos on the window. While the MP3 is uploading, wait a few seconds and do not click in Soniox. If Soniox is recording or translating live, finish that first.</li>
-            <li>Read the text in Soniox. The MP3 stays in the Music → Zvukolov folder.</li>
-          </ol>
-          <p>Want subtitles for your video? <a href="/en/titlomat/">Titlomat</a> makes them from the text you download from Soniox.</p>
-        </div>
-        <figure class="zv-shot">
-          <img src="/zvukolov/prozor-en.png?v=1.0" alt="The Zvukolov window: a choice of Translator or Smart Scribe, a language list and an area where you drop a video." width="604" height="601" loading="lazy">
-          <figcaption>Zvukolov 1.0 on Windows.</figcaption>
-        </figure>
-      </section>
-
-      <section class="zv-two" aria-labelledby="upozorenje">
-        <div>
-          <h2 id="upozorenje">If Windows shows a warning</h2>
-          <p>Zvukolov has no paid digital signature, so Windows does not recognise the publisher and may show a blue window. Download Zvukolov only from this page.</p>
-          <ol class="how">
-            <li>Click <strong>More info</strong>.</li>
-            <li>Click the <strong>Run anyway</strong> button that then appears.</li>
-          </ol>
-        </div>
-        <figure class="zv-shot">
-          <svg class="zv-warn" viewBox="0 0 600 190" role="img" aria-label="Simplified drawing: first click More info, then Run anyway."><g transform="translate(0 0)"><rect width="270" height="190" rx="6" fill="#0B5CAD"/><rect x="20" y="24" width="170" height="10" rx="5" fill="#FFFFFF"/><rect x="20" y="52" width="226" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="66" width="190" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><text x="22" y="101" font-size="14" fill="#FFFFFF" text-decoration="underline">More info</text><rect x="13" y="82" width="82" height="30" rx="8" fill="none" stroke="#7BD85A" stroke-width="3"/><circle cx="116" cy="97" r="12" fill="#7BD85A"/><text x="116" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#0D1117">1</text></g><path d="M284 95H314M306 87L315 95L306 103" fill="none" stroke="#C9D1D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(330 0)"><rect width="270" height="190" rx="6" fill="#0B5CAD"/><rect x="20" y="24" width="170" height="10" rx="5" fill="#FFFFFF"/><rect x="20" y="52" width="226" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="66" width="190" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="92" width="150" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="146" y="140" width="106" height="30" fill="#2F7DCB" stroke="#FFFFFF"/><text x="199" y="160" text-anchor="middle" font-size="14" fill="#FFFFFF">Run anyway</text><rect x="139" y="133" width="120" height="44" rx="8" fill="none" stroke="#7BD85A" stroke-width="3"/><circle cx="118" cy="155" r="12" fill="#7BD85A"/><text x="118" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#0D1117">2</text></g></svg>
-          <figcaption>A drawing. The window on your computer may look slightly different.</figcaption>
-        </figure>
-      </section>
-
-      <section aria-labelledby="privatnost">
-        <h2 id="privatnost">Privacy</h2>
-        <ul class="tips">
-          <li>The video stays on your computer. The sound is sent only to Soniox, through your account and under <a href="https://soniox.com/policies/terms-of-service">its terms</a>.</li>
-          <li>Zvukolov does not collect data about you or your videos.</li>
-          <li>When Zvukolov starts, it checks for a new version by itself and tells you if there is one. It only reads the latest version number from this site and sends no data about you or your videos. GitHub, which hosts the site, sees your IP address, as with any visit.</li>
-          <li>GitHub counts how many times the program was downloaded, without telling us who downloaded it.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="pitanja">
-        <h2 id="pitanja">Questions</h2>
-        <div class="faq">
-          <details><summary>Is Zvukolov free?</summary><div class="faq-a"><p>Yes. You may use it and share it unchanged for free. Selling it is not allowed. Soniox is a separate program with its own account, prices and terms.</p></div></details>
-          <details><summary>How do I remove Zvukolov?</summary><div class="faq-a"><p>In Windows settings, open the list of apps and uninstall Zvukolov. Your MP3 files stay in the Music folder.</p></div></details>
-          <details><summary>What if the sound is not uploaded to Soniox?</summary><div class="faq-a"><p>Zvukolov then opens the folder with the finished MP3. In Soniox, click “Upload a file” and choose it. This can happen when Soniox changes its design, so check for a new version of Zvukolov.</p></div></details>
-          <details><summary>Does it work while Soniox is translating live?</summary><div class="faq-a"><p>No. While Soniox is recording or translating live speech, Zvukolov cannot upload the sound, so it pauses. Stop the recording or translation in Soniox. If the upload does not continue by itself, click “Upload again” in Zvukolov.</p></div></details>
-          <details><summary>Which video formats can it read?</summary><div class="faq-a"><p>The most common ones: MP4, MOV, MKV and WebM. You can also drop an audio file, such as MP3, M4A or WAV.</p></div></details>
-          <details><summary>Can I drop several videos at once?</summary><div class="faq-a"><p>Yes. Zvukolov processes them one after another and at the end shows how many it handed to Soniox. If one fails, it goes on with the others.</p></div></details>
-          <details><summary>How long can a video be?</summary><div class="faq-a"><p>Zvukolov warns you about videos longer than 5 hours, because Soniox may not accept them. It is safer to split them into parts.</p></div></details>
-          <details><summary>Can it download a video from YouTube?</summary><div class="faq-a"><p>No. Zvukolov works only with files that are already on your computer. Upload only content you have the right or permission to use.</p></div></details>
-          <details><summary>How do I report a problem?</summary><div class="faq-a"><p>After a failed upload, click “Save diagnostics”, then “Show the file”. Send the file zvukolov-dijagnostika.txt to shoxilabs.dev@gmail.com. The text of transcripts is hidden in it, but the names of buttons and windows stay.</p></div></details>
-        </div>
-      </section>
-
-      <section aria-labelledby="licence">
-        <h2 id="licence">Licences and notes</h2>
-        <p>Zvukolov is not an official product of Soniox Inc., and Shoxi Labs is not connected with it. You use the program at your own risk.</p>
-        <p>Zvukolov uses unmodified <a href="https://ffmpeg.org/">FFmpeg</a> under the <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL v3</a> licence. FFmpeg belongs to its authors. Source code: <a href="https://github.com/shoxi-labs/zvukolov/releases/latest/download/FFmpeg-izvorni-kod.tar.gz">FFmpeg 8.1.4 (aa9f7a5289)</a>; the <a href="https://github.com/BtbN/FFmpeg-Builds">build scripts</a> are at BtbN.</p>
-      </section>
     </main>
   </div>
 
   <footer class="site-footer">
     <div class="wrap">© <span data-year>2026</span> Shoxi Labs · <a href="mailto:shoxilabs.dev@gmail.com?subject=Zvukolov">shoxilabs.dev@gmail.com</a> · Visits are counted without cookies (Cloudflare Web Analytics)</div>
   </footer>
-  <script>
-  (() => {
-    const fig = document.getElementById("zv"), btn = document.getElementById("zvPause");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const steps = [...document.getElementById("zvSteps").children], times = [2100, 2600, 1900, 5200];
-    let paused = false, now = 0, spent = 0;
-    const show = () => {
-      for (let i = 1; i <= 4; i++) fig.classList.toggle("s" + i, i === now + 1);
-      steps.forEach((li, i) => li.classList.toggle("active", i === now));
-    };
-    btn.hidden = false;
-    btn.addEventListener("click", () => {
-      paused = !paused;
-      fig.classList.toggle("paused", paused);
-      btn.textContent = paused ? btn.dataset.play : btn.dataset.pause;
-      btn.setAttribute("aria-pressed", String(paused));
-    });
-    fig.classList.add("playing");
-    show();
-    setInterval(() => {
-      if (paused || document.hidden) return;
-      spent += 50;
-      if (spent >= times[now]) { spent = 0; now = (now + 1) % 4; show(); }
-    }, 50);
-  })();
-  </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

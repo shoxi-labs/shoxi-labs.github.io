@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zvukolov – od videa do teksta · Shoxi Labs</title>
-  <meta name="description" content="Besplatan program za Windows: dovučete video, a Zvukolov izvuče zvuk i učita ga u Soniox, gdje čitate cijeli tekst ili prijevod.">
+  <title>Zvukolov – u pripremi · Shoxi Labs</title>
+  <meta name="description" content="U pripremi. Ova stranica još nije otvorena. Uskoro ćete ovdje moći pročitati sve o alatu i isprobati ga.">
   <link rel="canonical" href="https://shoxi-labs.github.io/zvukolov/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shoxi Labs">
-  <meta property="og:title" content="Zvukolov – od videa do teksta">
-  <meta property="og:description" content="Besplatan program za Windows: dovučete video, a Zvukolov izvuče zvuk i učita ga u Soniox, gdje čitate cijeli tekst ili prijevod.">
+  <meta property="og:title" content="Zvukolov – u pripremi">
+  <meta property="og:description" content="U pripremi. Ova stranica još nije otvorena. Uskoro ćete ovdje moći pročitati sve o alatu i isprobati ga.">
   <meta property="og:url" content="https://shoxi-labs.github.io/zvukolov/">
   <meta property="og:image" content="https://shoxi-labs.github.io/zvukolov/og.png">
   <meta property="og:image:width" content="1200">
@@ -22,44 +22,6 @@
   <link rel="stylesheet" href="/fonts/atkinson.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/theme.js"></script>
-  <style>
-    .zv-logo { display: block; width: 96px; height: 96px; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 21px; }
-    .zv-get { display: inline-block; margin: 1.75rem 0 0.5rem; padding: 0.75rem 1.5rem; border-radius: 0.6rem; background: var(--signal); color: var(--graphite); font-weight: 700; text-decoration: none; }
-    .zv-get:hover { background: var(--paper); color: var(--graphite); }
-    .zv-note { color: var(--muted); font-size: 1rem; margin: 0; }
-    .zv-shot { margin: 1.5rem 0 0; }
-    .zv-shot img { display: block; width: 100%; max-width: 606px; height: auto; }
-    .zv-warn { display: block; width: 100%; max-width: 606px; height: auto; font-family: inherit; }
-    .zv-shot figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 0.6rem; }
-    /* Ista širina kao početna stranica; tekst i slika stoje jedno pokraj drugoga */
-    @media (min-width: 1000px) {
-      .wrap { max-width: calc(68.75rem + 2 * var(--gutter)); }
-      .hero, .zv-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 4rem; align-items: center; }
-      .hero { grid-template-columns: minmax(0, 1fr) 26rem; }
-      .hero figure.scene, .zv-two .zv-shot { margin: 0; }
-      .zv-two { align-items: start; }
-      .faq, ul.tips { max-width: none; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; align-items: start; }
-      ul.tips { display: grid; column-gap: 4rem; }
-    }
-    /* Animacija: bez skripte ili uz smanjeno kretanje ostaje završna slika */
-    #zv text { font-family: inherit; }
-    #zv .vid, #zv .mp3, #zv .bars { opacity: 0; }
-    #zv.playing .fox, #zv.playing .drop, #zv.playing .way, #zv.playing .ln { transition: opacity .4s, stroke .3s; }
-    #zv.playing .ln { opacity: 0; }
-    #zv.playing .way { opacity: .25; }
-    #zv.s1 .vid { opacity: 1; animation: zvDrag 2s cubic-bezier(.4, 0, .2, 1) both; }
-    #zv.s1 .fox { opacity: .25; }
-    #zv.s1 .drop { stroke: #3FB950; }
-    #zv.s2 .bars { opacity: 1; }
-    #zv.s2 .b { transform-box: fill-box; transform-origin: center; animation: zvWave .7s ease-in-out calc(var(--i) * -.13s) infinite alternate; }
-    #zv.s3 .mp3 { animation: zvSend 1.8s cubic-bezier(.5, 0, .3, 1) both; }
-    #zv.s3 .way { opacity: 1; }
-    #zv.s4 .ln { opacity: 1; transition: opacity .5s calc(var(--i) * .45s); }
-    #zv.paused * { animation-play-state: paused !important; }
-    @keyframes zvDrag { 0% { transform: translate(-150px, 60px); opacity: 0; } 15% { opacity: 1; } 75% { transform: none; opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
-    @keyframes zvWave { from { transform: scaleY(.35); } to { transform: scaleY(1.15); } }
-    @keyframes zvSend { 0% { transform: none; opacity: 0; } 20% { opacity: 1; } 80% { transform: translateY(150px); opacity: 1; } 100% { transform: translateY(165px); opacity: 0; } }
-  </style>
 </head>
 <body>
   <div class="wrap">
@@ -73,139 +35,17 @@
     <main>
       <p class="to-home"><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Naslovnica</a></p>
       <div class="hero">
-        <div>
-        <img class="zv-logo" src="/zvukolov/logo.png" alt="" width="96" height="96">
-        <p class="eyebrow">Shoxi Labs · Program za Windows</p>
+        <img class="app-logo" src="/zvukolov/logo.png" alt="" width="96" height="96">
+        <p class="eyebrow">U pripremi</p>
         <h1>Zvukolov</h1>
-        <p class="lede">Zvukolov je program koji instalirate na računalo s Windowsima. Dovučete video, a on iz njega izvuče zvuk i učita ga u program Soniox. Tamo čitate cijeli tekst videa, na izvornom jeziku ili u prijevodu.</p>
-        <p>Idealno za sve koji u Sonioxu često rade s videima i zvučnim zapisima. Postupak je kraći: ne morate sami izvlačiti zvuk ni učitavati fajlove jedan po jedan.</p>
-        <ul class="facts">
-          <li>Besplatno</li>
-          <li>Bez oglasa</li>
-          <li>Bez prijave u Zvukolov</li>
-          <li>Za Windows 10 i 11</li>
-        </ul>
-        <a class="zv-get" href="https://github.com/shoxi-labs/zvukolov/releases/latest/download/Zvukolov-Setup.exe">Preuzmite za Windows</a>
-        <p class="zv-note">Instalacija, oko 54 MB. Zvukolov ne radi na mobitelu, na Macu ni u pregledniku.<br>Treba vam i <a href="https://soniox.com/soniox-app">Soniox desktop</a>, program koji govor pretvara u tekst i prevodi ga, s vlastitim računom.<br>Ne želite instalirati? <a href="https://github.com/shoxi-labs/zvukolov/releases/latest/download/Zvukolov.zip">Preuzmite ZIP</a> (72 MB) i raspakirajte ga cijelog.</p>
-        </div>
-        <figure class="scene" id="zv">
-          <svg viewBox="0 0 360 400" role="img" aria-labelledby="zvDesc">
-            <desc id="zvDesc">Video se dovuče na prozor Zvukolova, iz njega nastane MP3, a u Sonioxu se pojavi tekst.</desc>
-            <rect x="84" y="22" width="192" height="150" rx="14" fill="#161B22" stroke="#484F58" stroke-width="2"/>
-            <text x="100" y="42" fill="#C9D1D9" font-size="12" font-weight="700">Zvukolov</text>
-            <circle cx="260" cy="38" r="4" fill="#484F58"/>
-            <rect class="drop" x="98" y="54" width="164" height="104" rx="10" fill="#2A2C33" stroke="#5A5F6B" stroke-width="2"/>
-            <svg class="fox" x="154" y="62" width="52" height="52" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0D1117"/><path d="M222 163 L104 105 L148 206 L111 288 L256 417 L401 288 L364 206 L408 105 L290 163" fill="none" stroke="#3FB950" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 253V279" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M223 233V299" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M256 210V322" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M289 233V299" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M322 253V279" stroke="#fff" stroke-width="17" stroke-linecap="round"/></svg>
-            <g class="bars"><rect class="b" style="--i:0" x="127" y="131.0" width="5" height="10" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:1" x="137" y="127.0" width="5" height="18" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:2" x="147" y="122.0" width="5" height="28" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:3" x="157" y="128.0" width="5" height="16" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:4" x="167" y="119.0" width="5" height="34" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:5" x="177" y="124.0" width="5" height="24" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:6" x="187" y="119.0" width="5" height="34" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:7" x="197" y="128.0" width="5" height="16" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:8" x="207" y="122.0" width="5" height="28" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:9" x="217" y="127.0" width="5" height="18" rx="2.5" fill="#F0F6FC"/><rect class="b" style="--i:10" x="227" y="131.0" width="5" height="10" rx="2.5" fill="#F0F6FC"/></g>
-            <path class="way" d="M180 182V214M172 206L180 215L188 206" fill="none" stroke="#3FB950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="40" y="226" width="280" height="152" rx="14" fill="#1C1D20" stroke="#484F58" stroke-width="2"/>
-            <text x="180" y="248" fill="#F0F6FC" font-size="13" font-weight="700" text-anchor="middle">Soniox</text>
-            <text class="ln" style="--i:0" x="62" y="272" fill="#7BD85A" font-size="11" font-weight="700">Govornik 1</text><text class="ln" style="--i:1" x="62" y="291" fill="#F0F6FC" font-size="14">Dobar dan i dobro došli!</text><text class="ln" style="--i:2" x="62" y="310" fill="#F0F6FC" font-size="14">Danas pečemo kruh.</text><text class="ln" style="--i:3" x="62" y="334" fill="#5AA9FF" font-size="11" font-weight="700">Govornik 2</text><text class="ln" style="--i:4" x="62" y="353" fill="#F0F6FC" font-size="14">Što nam sve treba?</text>
-            <g class="mp3"><rect x="150" y="122" width="60" height="28" rx="8" fill="#3FB950"/><text x="180" y="141" fill="#0D1117" font-size="13" font-weight="800" text-anchor="middle">MP3</text></g>
-            <g class="vid"><rect x="146" y="76" width="68" height="52" rx="8" fill="#1B6FA8" stroke="#F0F6FC" stroke-width="2"/><path d="M172 90L190 102L172 114Z" fill="#FFFFFF"/><path d="M206 120l0 20 5-5 4 9 4-2-4-9 7 0z" fill="#FFFFFF" stroke="#0D1117" stroke-width="1.2"/></g>
-          </svg>
-          <div class="scene-foot">
-            <ol class="steps" id="zvSteps"><li><span>Dovučete video na Zvukolov.</span></li><li><span>Zvukolov izvuče zvuk.</span></li><li><span>MP3 se sam učita u Soniox.</span></li><li><span>Čitate cijeli tekst.</span></li></ol>
-            <button class="pause" id="zvPause" type="button" aria-pressed="false" data-pause="Zaustavi animaciju" data-play="Pokreni animaciju" hidden>Zaustavi animaciju</button>
-          </div>
-        </figure>
+        <p class="lede">Ova stranica još nije otvorena. Uskoro ćete ovdje moći pročitati sve o alatu i isprobati ga.</p>
       </div>
-
-      <section class="zv-two" aria-labelledby="kako">
-        <div>
-          <h2 id="kako">Kako se koristi</h2>
-          <ol class="how">
-            <li>Pokrenite preuzeti <strong>Zvukolov-Setup.exe</strong> i kliknite „Instaliraj”. Ako Windows pokaže upozorenje, <a href="#upozorenje">ovako ga prođite</a>.</li>
-            <li>Otvorite <a href="https://soniox.com/soniox-app">Soniox desktop</a> i prijavite se.</li>
-            <li>Pokrenite Zvukolov (ikona s lisicom) i odaberite Translator (prijevod) ili Smart Scribe (prijepis). Za prijevod odaberite i jezik.</li>
-            <li>Dovucite jedan ili više videa na prozor. Dok se MP3 učitava, pričekajte nekoliko sekundi i ne klikajte po Sonioxu. Ako Soniox upravo snima ili prevodi uživo, prvo to završite.</li>
-            <li>Tekst čitajte u Sonioxu. MP3 ostaje u mapi Glazba (Music) → Zvukolov.</li>
-          </ol>
-          <p>Želite titlove za video? <a href="/titlomat/">Titlomat</a> ih napravi od teksta koji preuzmete iz Sonioxa.</p>
-        </div>
-        <figure class="zv-shot">
-          <img src="/zvukolov/prozor.png?v=1.0" alt="Prozor Zvukolova: izbor Translator ili Smart Scribe, izbor jezika i polje u koje se dovuče video." width="604" height="601" loading="lazy">
-          <figcaption>Zvukolov 1.0 u Windowsima.</figcaption>
-        </figure>
-      </section>
-
-      <section class="zv-two" aria-labelledby="upozorenje">
-        <div>
-          <h2 id="upozorenje">Ako Windows pokaže upozorenje</h2>
-          <p>Zvukolov nema plaćeni digitalni potpis, pa Windows ne prepoznaje izdavača i može pokazati plavi prozor. Preuzimajte Zvukolov samo s ove stranice.</p>
-          <ol class="how">
-            <li>Kliknite <strong>More info</strong> (na hrvatskom „Dodatne informacije” ili slično).</li>
-            <li>Kliknite gumb <strong>Run anyway</strong> koji se tada pojavi.</li>
-          </ol>
-        </div>
-        <figure class="zv-shot">
-          <svg class="zv-warn" viewBox="0 0 600 190" role="img" aria-label="Pojednostavljen crtež: prvo se klikne More info, a zatim Run anyway."><g transform="translate(0 0)"><rect width="270" height="190" rx="6" fill="#0B5CAD"/><rect x="20" y="24" width="170" height="10" rx="5" fill="#FFFFFF"/><rect x="20" y="52" width="226" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="66" width="190" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><text x="22" y="101" font-size="14" fill="#FFFFFF" text-decoration="underline">More info</text><rect x="13" y="82" width="82" height="30" rx="8" fill="none" stroke="#7BD85A" stroke-width="3"/><circle cx="116" cy="97" r="12" fill="#7BD85A"/><text x="116" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#0D1117">1</text></g><path d="M284 95H314M306 87L315 95L306 103" fill="none" stroke="#C9D1D9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(330 0)"><rect width="270" height="190" rx="6" fill="#0B5CAD"/><rect x="20" y="24" width="170" height="10" rx="5" fill="#FFFFFF"/><rect x="20" y="52" width="226" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="66" width="190" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="20" y="92" width="150" height="6" rx="3" fill="#FFFFFF" opacity=".55"/><rect x="146" y="140" width="106" height="30" fill="#2F7DCB" stroke="#FFFFFF"/><text x="199" y="160" text-anchor="middle" font-size="14" fill="#FFFFFF">Run anyway</text><rect x="139" y="133" width="120" height="44" rx="8" fill="none" stroke="#7BD85A" stroke-width="3"/><circle cx="118" cy="155" r="12" fill="#7BD85A"/><text x="118" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#0D1117">2</text></g></svg>
-          <figcaption>Crtež. Na vašem računalu prozor može izgledati malo drukčije.</figcaption>
-        </figure>
-      </section>
-
-      <section aria-labelledby="privatnost">
-        <h2 id="privatnost">Privatnost</h2>
-        <ul class="tips">
-          <li>Video ostaje na vašem računalu. Zvuk se šalje samo Sonioxu, preko vašeg računa i po <a href="https://soniox.com/policies/terms-of-service">njegovim uvjetima</a>.</li>
-          <li>Zvukolov ne skuplja podatke o vama ni o videima.</li>
-          <li>Zvukolov pri pokretanju sam provjeri postoji li nova verzija i javi vam ako postoji. Pritom s ove stranice pročita samo broj najnovije verzije i ne šalje podatke o vama ni o videima. GitHub, na kojem je stranica, vidi vašu IP adresu, kao i kod svakog posjeta.</li>
-          <li>GitHub broji koliko je puta program preuzet, bez podataka o tome tko ga je preuzeo.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="pitanja">
-        <h2 id="pitanja">Česta pitanja</h2>
-        <div class="faq">
-          <details><summary>Je li Zvukolov besplatan?</summary><div class="faq-a"><p>Da. Smijete ga besplatno koristiti i dijeliti u nepromijenjenom obliku. Prodaja nije dopuštena. Soniox je zaseban program s vlastitim računom, cijenama i uvjetima.</p></div></details>
-          <details><summary>Kako ukloniti Zvukolov?</summary><div class="faq-a"><p>U postavkama Windowsa otvorite popis aplikacija i kod Zvukolova odaberite uklanjanje. MP3 fajlovi ostaju u mapi Glazba (Music).</p></div></details>
-          <details><summary>Što ako se zvuk ne učita u Soniox?</summary><div class="faq-a"><p>Zvukolov tada otvori mapu s gotovim MP3-om. U Sonioxu kliknite „Upload a file” i odaberite ga. To se može dogoditi kad Soniox promijeni izgled, pa provjerite postoji li nova verzija Zvukolova.</p></div></details>
-          <details><summary>Radi li dok Soniox prevodi uživo?</summary><div class="faq-a"><p>Ne. Dok Soniox snima ili prevodi govor uživo, Zvukolov ne može učitati zvuk, pa zastane. Zaustavite snimanje ili prevođenje u Sonioxu. Ako se učitavanje ne nastavi samo, kliknite „Učitaj ponovno” u Zvukolovu.</p></div></details>
-          <details><summary>Koje video formate čita?</summary><div class="faq-a"><p>Najčešće: MP4, MOV, MKV i WebM. Možete dovući i zvučni fajl, npr. MP3, M4A ili WAV.</p></div></details>
-          <details><summary>Mogu li dovući više videa odjednom?</summary><div class="faq-a"><p>Da. Zvukolov ih obradi redom i na kraju pokaže koliko ih je predao Sonioxu. Ako jedan ne uspije, nastavi s ostalima.</p></div></details>
-          <details><summary>Koliko dug smije biti video?</summary><div class="faq-a"><p>Za videe dulje od 5 sati Zvukolov vas upozori, jer ih Soniox možda neće primiti. Sigurnije ih je podijeliti na dijelove.</p></div></details>
-          <details><summary>Može li preuzeti video s YouTubea?</summary><div class="faq-a"><p>Ne. Zvukolov radi samo s fajlovima koje već imate na računalu. Učitavajte samo sadržaj za koji imate pravo ili dopuštenje.</p></div></details>
-          <details><summary>Kako prijaviti grešku?</summary><div class="faq-a"><p>Nakon neuspjelog učitavanja kliknite „Spremi dijagnostiku”, pa „Pokaži fajl”. Fajl zvukolov-dijagnostika.txt pošaljite na shoxilabs.dev@gmail.com. Tekst prijepisa u njemu je skriven, ali nazivi gumba i prozora ostaju.</p></div></details>
-        </div>
-      </section>
-
-      <section aria-labelledby="licence">
-        <h2 id="licence">Licence i napomene</h2>
-        <p>Zvukolov nije službeni proizvod tvrtke Soniox Inc., s kojom Shoxi Labs nije povezan. Program koristite na vlastitu odgovornost.</p>
-        <p>Zvukolov koristi nepromijenjeni <a href="https://ffmpeg.org/">FFmpeg</a> pod licencom <a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL v3</a>. FFmpeg pripada svojim autorima. Izvorni kod: <a href="https://github.com/shoxi-labs/zvukolov/releases/latest/download/FFmpeg-izvorni-kod.tar.gz">FFmpeg 8.1.4 (aa9f7a5289)</a>, a <a href="https://github.com/BtbN/FFmpeg-Builds">skripte za izradu</a> su kod BtbN-a.</p>
-      </section>
     </main>
   </div>
 
   <footer class="site-footer">
     <div class="wrap">© <span data-year>2026</span> Shoxi Labs · <a href="mailto:shoxilabs.dev@gmail.com?subject=Zvukolov">shoxilabs.dev@gmail.com</a> · Posjete se broje bez kolačića (Cloudflare Web Analytics)</div>
   </footer>
-  <script>
-  (() => {
-    const fig = document.getElementById("zv"), btn = document.getElementById("zvPause");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const steps = [...document.getElementById("zvSteps").children], times = [2100, 2600, 1900, 5200];
-    let paused = false, now = 0, spent = 0;
-    const show = () => {
-      for (let i = 1; i <= 4; i++) fig.classList.toggle("s" + i, i === now + 1);
-      steps.forEach((li, i) => li.classList.toggle("active", i === now));
-    };
-    btn.hidden = false;
-    btn.addEventListener("click", () => {
-      paused = !paused;
-      fig.classList.toggle("paused", paused);
-      btn.textContent = paused ? btn.dataset.play : btn.dataset.pause;
-      btn.setAttribute("aria-pressed", String(paused));
-    });
-    fig.classList.add("playing");
-    show();
-    setInterval(() => {
-      if (paused || document.hidden) return;
-      spent += 50;
-      if (spent >= times[now]) { spent = 0; now = (now + 1) % 4; show(); }
-    }, 50);
-  })();
-  </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
