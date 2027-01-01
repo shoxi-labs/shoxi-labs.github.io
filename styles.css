@@ -589,7 +589,8 @@ ul.tips b { color: var(--paper); }
 /* Animacije su slike s tamnom podlogom i ostaju iste u oba načina */
 figure.scene { --graphite: #0D1117; --slate: #161B22; --fog: #C9D1D9; --muted: #8B949E; --paper: #F0F6FC; --signal: #3FB950; }
 
-/* Gumb za svijetli / tamni način */
+/* Gumb za svijetli / tamni način; boje se pretope (theme.js) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
 .lang { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 .theme-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px; margin-left: 0.4rem; padding: 0;
@@ -614,9 +615,34 @@ figure.scene { --graphite: #0D1117; --slate: #161B22; --fog: #C9D1D9; --muted: #
 }
 .ikone a:hover { transform: scale(1.08); }
 .ikone img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 23%; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(5, 40, 18, .28); }
-.card, .card img { transition: transform .18s, box-shadow .18s, border-color .18s; }
+.card, .ik { transition: transform .18s, box-shadow .18s, border-color .18s; }
 .card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(10, 60, 25, .16); }
-.card:hover img { transform: scale(1.07); }
+.card:hover .ik { transform: scale(1.07); }
+/* Ikona na kartici kratko pokaže što alat radi (miš ili tipkovnica). Svg preko slike prekrije njezin mirni dio,
+   a pokretni dijelovi (.a) počnu ili završe točno na istom mjestu. --a animacija, --d trajanje, --k razmak među dijelovima, --i ponavljanja */
+.ik { position: relative; display: block; width: 56px; height: 56px; border-radius: 13px; overflow: hidden; }
+.ik svg { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.ik svg .a { transform-box: fill-box; transform-origin: center; }
+.okret { --a: okret; --d: 2s; --e: ease-in-out; }
+.zvuk { --a: zvuk; --d: .55s; --k: .08s; --i: 2; }
+.ik svg .redak { --a: redak; transform-origin: left; }
+.rijec { --a: rijec; --d: .25s; }
+.val { --a: val; --d: .7s; }
+.skok { --a: skok; --d: .8s; }
+.tocka { --a: tocka; --d: .7s; }
+.blize { --a: blize; --d: 1.8s; --e: ease-in-out; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.card:hover, .card:focus-visible) .ik svg { visibility: visible; }
+  :is(.card:hover, .card:focus-visible) .ik .a { animation: var(--a) var(--d, .5s) var(--e, ease-out) calc(.1s + var(--n, 0) * var(--k, .18s)) var(--i, 1) backwards; }
+}
+@keyframes okret { 0% { transform: none; } 30%, 65% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+@keyframes zvuk { 0%, 100% { transform: none; } 30% { transform: scaleY(.35); } 65% { transform: scaleY(1.25); } }
+@keyframes redak { from { transform: scaleX(0); } }
+@keyframes rijec { from { opacity: 0; transform: translateY(40%); } }
+@keyframes val { from { opacity: 0; transform: translateX(-30px); } }
+@keyframes skok { 0%, 65%, 100% { transform: none; } 35% { transform: translateY(-9px); } 80% { transform: translateY(-3px); } }
+@keyframes tocka { 0% { transform: scale(0); } 60% { transform: scale(1.35); } }
+@keyframes blize { 50% { transform: scale(1.5); } }
 @media (min-width: 1100px) {
   .home .hero { grid-template-columns: minmax(0, 1fr) 24rem; column-gap: 2rem; padding: 1.5rem 0 2.75rem; }
   .home .hero h1 { font-size: clamp(2.6rem, 4.2vw, 3.4rem); text-wrap: balance; }
@@ -626,8 +652,8 @@ figure.scene { --graphite: #0D1117; --slate: #161B22; --fog: #C9D1D9; --muted: #
   .ikone a { animation: padni .6s cubic-bezier(.3, 1.45, .5, 1) calc(var(--i) * .13s) backwards; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card, .card img, .ikone a { transition: none; }
-  .card:hover, .card:hover img { transform: none; }
+  .card, .ik, .ikone a { transition: none; }
+  .card:hover, .card:hover .ik { transform: none; }
 }
 @keyframes padni { from { opacity: 0; transform: translateY(-60px) scale(.5); } }
 
