@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Titlomat online – .txt u titlove .srt · Shoxi Labs</title>
-  <meta name="description" content="Od .txt fajla iz Sonioxa napravite titlove .srt u pregledniku, besplatno i bez instalacije. Fajl ostaje na vašem uređaju.">
+  <title>Titlomat online – u pripremi · Shoxi Labs</title>
+  <meta name="description" content="U pripremi. Ova stranica još nije otvorena. Uskoro ćete ovdje moći pročitati sve o alatu i isprobati ga.">
   <link rel="canonical" href="https://shoxi-labs.github.io/titlomat/online/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shoxi Labs">
-  <meta property="og:title" content="Titlomat online">
-  <meta property="og:description" content="Od .txt fajla iz Sonioxa napravite titlove .srt u pregledniku, besplatno i bez instalacije. Fajl ostaje na vašem uređaju.">
+  <meta property="og:title" content="Titlomat online – u pripremi">
+  <meta property="og:description" content="U pripremi. Ova stranica još nije otvorena. Uskoro ćete ovdje moći pročitati sve o alatu i isprobati ga.">
   <meta property="og:url" content="https://shoxi-labs.github.io/titlomat/online/">
   <meta property="og:image" content="https://shoxi-labs.github.io/titlomat/og.png">
   <meta property="og:image:width" content="1200">
@@ -22,38 +22,6 @@
   <link rel="stylesheet" href="/fonts/atkinson.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/theme.js"></script>
-  <style>
-    :root { --warn: #F2CC60; --edge: #5A6472; --drop: #14261B; }
-    :root[data-theme="light"] { --warn: #7F4800; --edge: #6B8A75; --drop: #CFEBD7; }
-    @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --warn: #7F4800; --edge: #6B8A75; --drop: #CFEBD7; } }
-    main { padding: 1rem 0 3rem; }
-    h1 { color: var(--paper); font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0.5rem 0 0.6rem; }
-    .lede { font-size: 1.25rem; margin: 0 0 1.5rem; }
-    .back { margin: 0; }
-    .zone { background: var(--slate); border: 2px dashed var(--edge); border-radius: 1rem; padding: 2rem clamp(1rem, 4vw, 2rem); text-align: center; }
-    .zone.over { border-color: var(--signal); background: var(--drop); }
-    .zone.done { border-style: solid; }
-    .zone > img { display: block; margin: 0 auto 0.75rem; border-radius: 16px; }
-    .zone h2 { margin: 0 0 0.3rem; font-size: 1.5rem; color: var(--paper); }
-    .zone h2.good { color: var(--signal); }
-    .zone h2.warn { color: var(--warn); }
-    .zone p { margin: 0; }
-    .zone ul { list-style: none; margin: 1rem 0 0; padding: 0; overflow-wrap: anywhere; }
-    .zone ul:empty, .zone [hidden] { display: none; }
-    .zone li { margin: 0.3rem 0; }
-    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.25rem; }
-    .row button { font: inherit; font-weight: 700; padding: 0.7rem 1.4rem; border-radius: 0.6rem; border: 1px solid var(--edge); background: transparent; color: var(--paper); cursor: pointer; overflow-wrap: anywhere; }
-    .row button:hover { border-color: var(--paper); }
-    .row button.main { background: var(--signal); border-color: var(--signal); color: var(--graphite); }
-    .row button.main:hover { background: var(--paper); border-color: var(--paper); }
-    .view { margin-top: 1.5rem; max-height: 17rem; overflow: auto; text-align: left; background: var(--graphite); border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.4rem 1rem; }
-    .view div { display: grid; grid-template-columns: 5.2rem 1fr; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
-    .view div:last-child { border-bottom: 0; }
-    .view span { color: var(--muted); font-variant-numeric: tabular-nums; }
-    .view b { font-weight: 400; color: var(--paper); white-space: pre-line; }
-    .small { color: var(--muted); font-size: 1rem; margin: 0.9rem 0 0; }
-    main > h2 { margin: 2.25rem 0 0.8rem; }
-  </style>
 </head>
 <body>
   <div class="wrap">
@@ -65,43 +33,19 @@
     </header>
 
     <main>
-      <p class="back"><a href="/titlomat/">‹ O Titlomatu</a></p>
-      <h1>Titlomat online</h1>
-      <p class="lede">Od .txt fajla iz Sonioxa napravite titlove .srt za svoj video, bez instalacije.</p>
-      <div class="zone" id="zone">
-        <img src="/titlomat/logo.png" alt="" width="72" height="72">
-        <div role="status">
-          <h2 id="head"></h2>
-          <p id="text"></p>
-        </div>
-        <noscript><p>Za Titlomat online u pregledniku treba biti uključen JavaScript.</p></noscript>
-        <ul id="choice"></ul>
-        <ul id="files"></ul>
-        <div class="row" id="row"></div>
-        <input id="file" type="file" accept=".txt,text/plain" multiple hidden>
-        <div class="view" id="view" tabindex="0" role="region" aria-label="Pregled titlova" hidden></div>
+      <p class="to-home"><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Naslovnica</a></p>
+      <div class="hero">
+        <img class="app-logo" src="/titlomat/logo.png" alt="" width="96" height="96">
+        <p class="eyebrow">U pripremi</p>
+        <h1>Titlomat online</h1>
+        <p class="lede">Ova stranica još nije otvorena. Uskoro ćete ovdje moći pročitati sve o alatu i isprobati ga.</p>
       </div>
-      <p class="small">Fajl ostaje na vašem uređaju. Titlovi nastaju u pregledniku, a tekst se nikamo ne šalje.</p>
-
-      <h2>Kako se koristi</h2>
-      <ol class="how">
-        <li>U Sonioxu odaberite <strong>Translator</strong> (prijevod) ili <strong>Smart Scribe</strong> (izvorni jezik), otvorite tekst videa, odaberite <strong>Full</strong> i kliknite <strong>Download</strong>.</li>
-        <li>Uključite <strong>Timestamps</strong> (obavezno) i <strong>Speaker names</strong> (preporučeno, za crte u dijalogu). Kod prijevoda pod <strong>Languages to export</strong> odaberite što želite u titlovima:<ul><li><strong>Translation only</strong>: samo prijevod</li><li><strong>Source only</strong>: samo izvorni jezik</li><li><strong>Both</strong>: oba jezika, a Titlomat vas pita koji želite</li></ul>Zatim odaberite <strong>Plain text (.txt)</strong>.</li>
-        <li>Dovucite .txt ovdje i kliknite „Preuzmite titlove”.</li>
-        <li>Stavite .srt u istu mapu kao video, s istim imenom, npr. film.mp4 i film.srt.</li>
-      </ol>
-
-      <h2>Napomene</h2>
-      <p>Koristite samo sadržaj za koji imate pravo ili dopuštenje. Prevedene titlove tuđih filmova i serija nemojte dijeliti bez dopuštenja vlasnika prava.</p>
-      <p>Titlomat nije službeni proizvod tvrtke Soniox niti je s njom povezan. Koristite ga na vlastitu odgovornost.</p>
     </main>
   </div>
 
   <footer class="site-footer">
     <div class="wrap">© <span data-year>2026</span> Shoxi Labs · <a href="mailto:shoxilabs.dev@gmail.com?subject=Titlomat">shoxilabs.dev@gmail.com</a> · Posjete se broje bez kolačića (Cloudflare Web Analytics)</div>
   </footer>
-  <script src="/titlomat/online/core.js"></script>
-  <script src="/titlomat/online/app.js"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a921f4c98a4f0ab8cf91ca3a76f69c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
