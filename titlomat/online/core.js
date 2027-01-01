@@ -112,9 +112,10 @@ const Titlomat = (() => {
       const d = blocks[i + 1].start - blocks[i].start, s = size(blocks[i].original);
       if (d >= 4 && s >= 40) rates.push(s / d);
     }
-    if (!rates.length) return 14;
+    // Malo odlomaka: jedna stanka ili glazba pokvari izračun, pa vrijedi uobičajena brzina.
+    if (rates.length < 5) return 14;
     rates.sort((a, b) => a - b);
-    return Math.max(4, Math.min(25, rates[Math.floor(rates.length / 2)]));
+    return Math.max(8, Math.min(25, rates[Math.floor(rates.length / 2)]));
   }
 
   function spread(list, b, start, length, translation) {
