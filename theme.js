@@ -19,10 +19,15 @@
       b.title = hr ? (l ? "Tamni način" : "Svijetli način") : (l ? "Dark mode" : "Light mode");
       b.setAttribute("aria-label", b.title);
     };
-    b.addEventListener("click", () => {
+    const flip = () => {
       root.dataset.theme = light() ? "dark" : "light";
       try { localStorage.setItem("theme", root.dataset.theme); } catch {}
       draw();
+    };
+    // blag prijelaz boja; bez njega u starijim preglednicima i kad su animacije isključene
+    b.addEventListener("click", () => {
+      if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return flip();
+      document.startViewTransition(flip).ready.catch(() => {});
     });
     mq.addEventListener("change", draw);
     draw();
